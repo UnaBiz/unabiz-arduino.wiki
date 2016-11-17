@@ -1,6 +1,8 @@
 ## About UnaShield
 
-UnaShield is an Arduino Shield compatible with Arduino Uno boards and other Arduino-based boards. It uses the Radiocrafts module certified for RCZ4. 
+![UnaShield Arduino Dev Kit by UnaBiz](https://github.com/UnaBiz/unabiz-arduino/blob/master/images/unashield.jpg)
+
+UnaShield is an Arduino Shield compatible with Arduino Uno boards and other Arduino-based boards. It uses the Radiocrafts module certified for RCZ4 (Singapore, Taiwan, Australia, New Zealand). 
 
 The UnaBiz team has built an Arduino library for the UnaShield, the source code is here: https://github.com/UnaBiz/unabiz-arduino
 
