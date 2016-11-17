@@ -1,10 +1,10 @@
 ## About UnaShield
 
-![UnaShield Arduino Dev Kit by UnaBiz](https://github.com/UnaBiz/unabiz-arduino/blob/master/images/unashield.jpg)
+<img src="https://github.com/UnaBiz/unabiz-arduino/blob/master/images/unashield.jpg" width="500">
 
-UnaShield is an Arduino Shield compatible with Arduino Uno boards and other Arduino-based boards. It uses the Radiocrafts module certified for RCZ4 (Singapore, Taiwan, Australia, New Zealand). 
+UnaShield is an Arduino Shield with a SIGFOX transceiver module that is compatible with Arduino Uno and other Arduino-based boards. It uses the Radiocrafts module certified for RCZ4 (Singapore, Taiwan, Australia, New Zealand). 
 
-The UnaBiz team has built an Arduino library for the UnaShield, the source code is here: https://github.com/UnaBiz/unabiz-arduino
+The UnaBiz team has built an Arduino library for the UnaShield, the source code may be found here: https://github.com/UnaBiz/unabiz-arduino
 
 Here's a sample program / sketch that sends data to the SIGFOX cloud using the Arduino library:
 https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTest/DemoTest.ino
@@ -14,7 +14,7 @@ https://github.com/UnaBiz/sigfox-tracker
 
 Developers would be able to see their device messages through a real time push message on Slack like below. This means they could view the messages through the Slack mobile app when they are testing devices out in the field. 
 
-![Screenshot of device message on Slack](https://github.com/UnaBiz/unabiz-arduino/blob/master/images/slack-device.png)
+<img src="https://github.com/UnaBiz/unabiz-arduino/blob/master/images/slack-device.png" height="500">
 
 ## Installing Arduino IDE
 
@@ -32,6 +32,8 @@ For Windows, choose "Windows Installer".
 0. In the Arduino IDE, click **Sketch** --> **Include Library** --> **Add .ZIP Library.** Select `unabiz-arduino-master.zip`
 
 ## Running a sample Arduino sketch / program
+
+This demo Arduino sketch sends the temperature and voltage of the SIGFOX module to the SIGFOX cloud.
 
 0. Click **File** --> **Examples** --> **unabiz-arduino-master** --> **DemoTest**
 
