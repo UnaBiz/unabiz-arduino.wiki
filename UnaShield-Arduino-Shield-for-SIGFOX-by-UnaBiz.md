@@ -43,8 +43,6 @@ This demo Arduino sketch sends the temperature and voltage of the SIGFOX module 
 
 ## Sending sensor data to SIGFOX cloud
 
-<img src="https://github.com/UnaBiz/unabiz-arduino/blob/master/images/grove-dht.jpg" height="500">
-
 This Arduino sketch reads data values from a temperature/humidity sensor and sends them to the SIGFOX cloud.
 The sketch assume that you are using the Grove DHT Sensor Pro.
 
