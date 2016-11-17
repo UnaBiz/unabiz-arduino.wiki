@@ -1,4 +1,4 @@
-## 0. About UnaShield
+## About UnaShield
 
 UnaShield is an Arduino Shield compatible with Arduino Uno boards and other Arduino-based boards. It uses the Radiocrafts module certified for RCZ4. 
 
@@ -22,6 +22,14 @@ https://www.arduino.cc/en/Main/Software
 For Windows, choose "Windows Installer".
 
 ## Installing UnaBiz-Arduino Library
+
+0. Browse to the **unabiz-arduino** library at https://github.com/UnaBiz/unabiz-arduino
+
+0. Click **"Clone Or Download",** then **Download ZIP**
+
+0. Rename the downloaded file `unabiz-arduino-master.zip` to `unabiz-arduino.zip`
+
+0. In the Arduino IDE, click **Sketch** --> **Include Library** --> **Add .ZIP Library.** Select `unabiz-arduino.zip`
 
 ## Running a sample Arduino sketch / program
 
