@@ -41,7 +41,8 @@ For Windows, choose "Windows Installer".
 
 ## Sending your own sensor data to SIGFOX cloud
 
-Assuming that you are using the Grove DHT Sensor Pro: 
+This Arduino sketch reads data values from a temperature/humidity sensor and sends them to the SIGFOX cloud.
+The sketch assume that you are using the Grove DHT Sensor Pro.
 
 0. Click **File** --> **Examples** --> **unabiz-arduino-master** --> **send-temperature**
 
