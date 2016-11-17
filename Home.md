@@ -10,5 +10,6 @@ https://github.com/UnaBiz/unabiz-arduino/blob/master/unabiz-arduino.ino
 We have used the UnaShield for our own projects, such as a GPS tracker:
 https://github.com/UnaBiz/sigfox-tracker
 
-Developers would be able to see their device messages through a real time push message on Slack. This means they could view the messages through the Slack mobile app when they are testing devices out in the field. 
+Developers would be able to see their device messages through a real time push message on Slack like below. This means they could view the messages through the Slack mobile app when they are testing devices out in the field. 
 
+![Screenshot of device message on Slack](https://github.com/UnaBiz/unabiz-arduino/blob/master/images/slack-device.png)
