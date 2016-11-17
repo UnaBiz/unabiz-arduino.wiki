@@ -29,9 +29,13 @@ For Windows, choose "Windows Installer".
 
 0. In the Arduino IDE, click **Sketch** --> **Include Library** --> **Add .ZIP Library.** Select `unabiz-arduino-master.zip`
 
+## Running a sample Arduino sketch / program
+
 0. Click **File** --> **Examples** --> **unabiz-arduino-master** --> **DemoTest**
 
-## Running a sample Arduino sketch / program
+0. Click **Sketch** --> **Upload**
+
+0. Click **Tools** --? **Serial Monitor** to see the program output
 
 ## Sending your own sensor data to SIGFOX cloud
 
