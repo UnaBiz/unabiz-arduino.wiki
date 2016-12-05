@@ -3,8 +3,10 @@
 # Install Bean+ SDK for Windows
 
 https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
+https://punchthrough.com/bean/docs/guides/node-sdk/install-windows/
+https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
 
-Launch the Windows Command Prompt in Administrator Mode
+Launch the Windows Command Prompt in Administrator Mode and run this command:
 ```
 npm install --global --production windows-build-tools
 npm install -g bean-sdk
