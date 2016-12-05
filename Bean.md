@@ -1,13 +1,14 @@
 # Using Bean+ with the UnaShield
 
-# Install Bean+ SDK
+# Install Bean+ SDK for Windows
 
 https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
 
+Launch the Windows Command Prompt in Administrator Mode
 ```
-C:\WINDOWS\system32>npm install --global --production windows-build-tools
-C:\WINDOWS\system32>npm install -g bean-sdk
-C:\WINDOWS\system32>bean install_bean_arduino_core
+npm install --global --production windows-build-tools
+npm install -g bean-sdk
+bean install_bean_arduino_core
 
 Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
 Path:c:\Program Files (x86)\Arduino\
@@ -15,35 +16,11 @@ Please re-open the Arduino app manually!
 Bean Arduino core installed.
 
 Command completed.
-
-Quitting gracefully...
-readline.js:953
-throw err;
-^
-
+```
+If you see this message:
+```
 Error: No compatible USB Bluetooth 4.0 device found!
-at BluetoothHciSocket.bindUser (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\bluetooth-hci-socket\lib\usb.js:70:11)
-at BluetoothHciSocket.bindRaw (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\bluetooth-hci-socket\lib\usb.js:28:8)
-at Hci.init (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\noble\lib\hci-socket\hci.js:99:35)
-at NobleBindings.init (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\noble\lib\hci-socket\bindings.js:83:13)
-at new Noble (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\noble\lib\noble.js:50:18)
-at Object.<anonymous> (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\noble\index.js:4:18)
-at Module._compile (module.js:541:32)
-at Object.Module._extensions..js (module.js:550:10)
-at Module.load (module.js:458:32)
-at tryModuleLoad (module.js:417:12)
-
 TypeError: Cannot read property 'controlTransfer' of undefined
-at BluetoothHciSocket.write (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\bluetooth-hci-socket\lib\usb.js:120:22)
-at Hci.setScanEnabled (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\noble\lib\hci-socket\hci.js:289:16)
-at Gap.stopScanning (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\noble\lib\hci-socket\gap.js:33:13)
-at NobleBindings.stopScanning (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\noble\lib\hci-socket\bindings.js:40:13)
-at NobleBindings.onExit (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\noble\lib\hci-socket\bindings.js:97:8)
-at emitOne (events.js:96:13)
-at process.emit (events.js:188:7)
-at processEmit [as emit] (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\usb\node_modules\node-pre-gyp\node_modules\npmlog\node_modules\gauge\node_modules\signal-exit\index.js:140:35)
-at process.exit (internal/process.js:146:15)
-at sdk (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\build\cli\entry.js:35:13)
 
 C:\Users\guppy>bean install_bean_arduino_core
 
