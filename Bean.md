@@ -6,6 +6,11 @@ https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
 https://punchthrough.com/bean/docs/guides/node-sdk/install-windows/
 https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
 
+Install WinUSB according to this guide:
+https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
+
+I have 3 Asus Bluetooth Dongles in my office, get from me if you need them
+
 Launch the Windows Command Prompt in Administrator Mode and run this command:
 ```
 npm install --global --production windows-build-tools
@@ -23,6 +28,8 @@ If you see this message:
 ```
 Error: No compatible USB Bluetooth 4.0 device found!
 TypeError: Cannot read property 'controlTransfer' of undefined
+```
+Install WinUSB according to https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
 
 C:\Users\guppy>bean install_bean_arduino_core
 
