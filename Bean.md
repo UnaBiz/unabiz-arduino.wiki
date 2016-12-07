@@ -10,7 +10,7 @@ The **[LightBlue Bean+ by Punch Through](https://punchthrough.com/bean)** is a t
 
 0. **Temperature sensor**
 
-0. **2 ports for Grove sensors**
+0. **Two ports for Grove sensors**
 
 0. **RGB LED**
 
@@ -22,7 +22,26 @@ You may order the Bean+ online from SeeedStudio.  They ship from Hong Kong and w
 
 https://www.seeedstudio.com/LightBlue-Bean%2B-p-2740.html
 
-Here are the instructions for installing the Bean+ to work with your Windows PC or Mac, and for connecting the UnaShield to your Bean+.
+Here are the instructions for installing the Bean+ to be programmed from your Windows PC or Mac, and for connecting the UnaShield to your Bean+.  Although the instructions provided below were meant for the Windows platform, the steps for the Mac are similar and simpler.  In fact, I feel that the Bean+ works better with a Mac.
+
+***
+# Connecting the Bean+ to the UnaShield
+
+***
+# Installing the Bluetooth Dongle
+
+***
+# Installing the Bean SDK
+
+***
+# Configuring the Bean+
+
+***
+# Compiling and uploading an Arduino SIGFOX sketch
+
+***
+# Running the sketch
+
 
 bean-unashield.fzz
 unashield.fzpz
