@@ -52,6 +52,28 @@ The sketch assume that you are using the Grove DHT Sensor Pro.
 
 0. Click **Tools** --> **Serial Monitor** to see the program output
 
+## LightBlue Bean+ now supported
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unatumbler.jpg" width="600">
+
+The **[LightBlue Bean+ by Punch Through](https://punchthrough.com/bean)** is a tiny Arduino-compatible board with built-in:
+
+0. **Lithium battery (600mAh)**
+
+0. **Accelerometer**
+
+0. **Temperature sensor**
+
+0. **Two ports for Grove sensors**
+
+0. **RGB LED**
+
+0. And **Bluetooth 4.0,** supporting **iBeacon and Arduino flashing / log access over Bluetooth!**
+
+By adding the UnaShield to the Bean+, you create a self-powered sensing device that can send sensor data to the SIGFOX cloud for ***many days on a single charge!***
+
+Check out https://github.com/UnaBiz/unabiz-arduino/wiki/Bean
+
 ## Got questions or ideas?
 
 Chat with us on the UnaMakers Slack group:
