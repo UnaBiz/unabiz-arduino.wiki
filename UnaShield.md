@@ -1,6 +1,6 @@
 ## About UnaShield
 
-<img src="https://github.com/UnaBiz/unabiz-arduino/blob/master/images/unashield.jpg" width="500">
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.jpg" width="500">
 
 UnaShield is an Arduino Shield with a SIGFOX transceiver module that is compatible with Arduino Uno and other Arduino-based boards. It uses the Radiocrafts module certified for RCZ4 (Singapore, Taiwan, Australia, New Zealand). 
 
@@ -14,7 +14,7 @@ https://github.com/UnaBiz/sigfox-tracker
 
 Developers would be able to see their device messages through a real time push message on Slack like below. This means they could view the messages through the Slack mobile app when they are testing devices out in the field. 
 
-<img src="https://github.com/UnaBiz/unabiz-arduino/blob/master/images/slack-device.png" height="500">
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/slack-device.png" height="500">
 
 ## Installing Arduino IDE
 
