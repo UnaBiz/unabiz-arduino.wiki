@@ -64,19 +64,7 @@ Follow the instructions here to install the **Bean SDK,** which includes command
 
 **Mac:** https://punchthrough.com/bean/docs/guides/node-sdk/install-osx/
 
-On Windows, remember to run the commands in "Run As Administrator" mode.  You should see this:
-```
-C:\> npm install --global --production windows-build-tools
-C:\> npm install -g bean-sdk
-
-Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
-Path:
-c:\Program Files (x86)\Arduino\
-Please re-open the Arduino app manually!
-Bean Arduino core installed.
-```
-
-If you see a message like:
+On Windows, remember to run the commands in "Run As Administrator" mode.  If you see an error like:
 ```
 Error: No compatible USB Bluetooth 4.0 device found!
 TypeError: Cannot read property 'controlTransfer' of undefined
@@ -94,7 +82,7 @@ https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
 
 You should see something like this:
 ```
-C:\>bean scan
+C:\> bean scan
 
 Scanning for LightBlue devices for 30 seconds...
 New Device discovered or updated!
@@ -170,7 +158,7 @@ Command completed.
 ****************************************************************************
 # Compiling and uploading an Arduino SIGFOX sketch
 
-
+????
 ```
 C:\> bean install_bean_arduino_core
 Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
@@ -182,15 +170,46 @@ If you see an error like:
 `Error: EPERM: operation not permitted, mkdir 'c:\Program Files (x86)\Arduino\hardware\LightBlue-Bean'`
 make sure that you are running the command in "Run As Administrator" mode.
 
-send-light-level.ino
+Copy the contents of these 2 files:
 
-C:\Program Files (x86)\Arduino\hardware\LightBlue-Bean\avr\libraries\SoftwareSerial
+https://raw.githubusercontent.com/UnaBiz/media/master/unabiz-arduino/SoftwareSerial.h
+
+https://raw.githubusercontent.com/UnaBiz/media/master/unabiz-arduino/SoftwareSerial.cpp
+
+and overwrite these 2 files on Windows:
+
+`C:\Program Files (x86)\Arduino\hardware\LightBlue-Bean\avr\libraries\SoftwareSerial\SoftwareSerial.h`
+
+`C:\Program Files (x86)\Arduino\hardware\LightBlue-Bean\avr\libraries\SoftwareSerial\SoftwareSerial.cpp`
+
+or on Mac:
+
+`???`
+`???`
+
+Why is this needed? We'll explain below under **Serial Receive Issue**
+
+Download the `unabiz-arduino` library from:
+
+https://github.com/UnaBiz/unabiz-arduino/archive/master.zip
+
+Unzip the file and open the example sketch in the Arduino IDE:
+
+`examples\send-light-level\send-light-level.ino`
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/arduino-ide-bean.png" width="500">
 
+Select **Bean+** as the Arduino board.  You don't need to select the port.
+
+In the Arduino IDE button bar, click **Verify** and **Upload***
+
+Normally this would cause the compiled program to be uploaded into the Arduino flash memory. But on the Bean+, the compiled program is actually stored in your Windows PC or Mac, waiting to be transmitted to your Bean+.
+
+Run this command to transmit the compiled program for `send-light-level` to your Bean+ via Bluetooth:
 ```
 bean program_sketch -n lupyuenbean1 send-light-level
 ```
+where `lupyuenbean1` is the name of your Bean+.  You should see:
 
 ```
 2016-12-02T20:40:35.300Z INFO Connecting to device: lupyuenbean1
@@ -203,6 +222,7 @@ bean program_sketch -n lupyuenbean1 send-light-level
 2016-12-02T20:40:59.547Z INFO Sketch upload complete!
 2016-12-02T20:40:59.548Z INFO Sketch completed successfully!
 ```
+
 ****************************************************************************
 # Running and debugging the sketch
 
