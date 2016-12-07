@@ -29,7 +29,7 @@ Here are the instructions for installing the Bean+ to be programmed from your Wi
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.jpg" width="800">
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield-fritzing.png" width="1024">
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield-fritzing.png" width="1500">
 
 Check the Fritzing file for details:
 
@@ -65,7 +65,7 @@ Follow the instructions here to install the **Bean SDK,** which includes command
 
 **Mac:** https://punchthrough.com/bean/docs/guides/node-sdk/install-osx/
 
-On Windows, remember to run the commands in "Run As Administrator" mode.  If you see an error like:
+On Windows, remember to run the commands in **"Run As Administrator"** mode.  If you see an error like:
 ```
 Error: No compatible USB Bluetooth 4.0 device found!
 TypeError: Cannot read property 'controlTransfer' of undefined
@@ -77,7 +77,7 @@ https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
 ****************************************************************************
 # Configuring the Bean+
 
-Switch on the Bean+ and continue with the **Scan And Locate** instructions here to find our Bean+ over Bluetooth:
+Switch on the Bean+ and continue with the **"Scan And Locate"** instructions here to find our Bean+ over Bluetooth:
 
 https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
 
@@ -163,7 +163,7 @@ Command completed.
 ****************************************************************************
 # Compiling and uploading an Arduino SIGFOX sketch
 
-Continue with the **Associate With Arduino** steps described here:
+Continue with the **"Associate With Arduino"** steps described here:
 
 https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
 
@@ -182,7 +182,7 @@ If you see an error like:
 Error: EPERM: operation not permitted, mkdir 'c:\Program Files (x86)\Arduino\hardware\LightBlue-Bean'
 ```
 
-make sure that you are running the command in "Run As Administrator" mode.
+make sure that you are running the command in **"Run As Administrator"** mode.
 
 Copy the contents of these 2 files:
 
@@ -258,7 +258,7 @@ bean log_serial -n lupyuenbean1
 You should see this:
 
 ```
-Found device with name/address: lupyuen1/583dc23b1c194d3cbff3443b85db51b1
+Found device with name/address: lupyuenbean1/583dc23b1c194d3cbff3443b85db51b1
 Connected!
 Logging serial data...
 << 3e
@@ -310,7 +310,11 @@ You may also troubleshoot your programs through Slack as usual:
 ****************************************************************************
 # Serial receive issue
 
+For the SIGFOX communications to succeed, the Arduino board must be able to send and receive data over a UART / Serial port configured over pins D4 and D5, to the SIGFOX module connected at those pins.
 
+When I tested with a UART-USB adapter, the Bean+ was able to transmit data properly, but it can't receive any data.  I believe there is a problem supporting interrupts in the SoftwareSerial class, so I provided my own class BeanSoftwareSerial to handle interrupts the Bean way.
+
+The existing SoftwareSerial class has been modified so that it is not compiled into the app.
 
 ****************************************************************************
 # Out of memory?
