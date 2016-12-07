@@ -39,12 +39,21 @@ https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.fzz
 
 **Mac users may skip this step**
 
-Install WinUSB according to this guide:
+To program the Bean+ with your Windows computer, you need to use a supported Bluetooth 4.0 USB dongle (or built-in Bluetooth 4.0 adapter) that's listed here:
+
 https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-install-driver.png" width="500">
+I used a Bluetooth 4.0 dongle from Asus, the results were somewhat erratic.  Follow the dongle installation instructions here:
+
+https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
+
+You should see **Zadig** screens like the below, for loading the WinUSB driver for Bluetooth.  
+
+**Why is this step needed?**  The Bean+ tools assume that all Bluetooth adapters are accessible through a common API, which is the **WinUSB API.** We use Zadig to disable the native driver for the Bluetooth adapter and install the WinUSB driver instead.  
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-list-devices.png" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-install-driver.png" width="500">
 
 ****************************************************************************
 # Installing the Bean SDK
@@ -143,6 +152,9 @@ Command completed.
 Quitting gracefully...
 Done.
 ```
+
+****************************************************************************
+# Updating the Bean+ firmware
 
 ```
 C:\Users\guppy>bean -n lupyuen2 program_firmware
