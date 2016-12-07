@@ -1,5 +1,35 @@
 # Using Bean+ with the UnaShield
 
+bean-unashield.fzz
+unashield.fzpz
+beanplus.fzpz
+
+unashield.svg
+beanplus.svg
+
+unashield.ai
+beanplus.ai
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/arduino-ide-bean.png" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-debug.jpg" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield-fritzing.png" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.jpg" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/grove-dht.jpg" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.jpg" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unatumbler.jpg" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/slack-device.png" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-install-driver.png" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-list-devices.png" width="500">
+
 # Install Bean+ SDK for Windows
 
 https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
