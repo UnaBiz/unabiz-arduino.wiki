@@ -49,7 +49,7 @@ https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
 
 You should see **Zadig** screens like the below, for loading the WinUSB driver for Bluetooth.  
 
-**Why is this step needed?**  The Bean+ tools assume that all Bluetooth adapters are accessible through a common API, which is the **WinUSB API.** We use Zadig to disable the native driver for the Bluetooth adapter and install the WinUSB driver instead.  
+**Why is this step needed?**  The Bean+ tools assume that all Bluetooth adapters on Windows are accessible through a common API, which is the **WinUSB API.** We use Zadig to disable the native driver for the Bluetooth adapter and install the WinUSB driver instead.  
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-list-devices.png" width="500">
 
@@ -58,14 +58,15 @@ You should see **Zadig** screens like the below, for loading the WinUSB driver f
 ****************************************************************************
 # Installing the Bean SDK
 
-https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
-https://punchthrough.com/bean/docs/guides/node-sdk/install-windows/
+Follow the instructions here to install the **Bean SDK,** which includes command-line tools for browsing and updating your Bean+ via Bluetooth:
+
+Windows: https://punchthrough.com/bean/docs/guides/node-sdk/install-windows/
+Mac: https://punchthrough.com/bean/docs/guides/node-sdk/install-osx/
 
 Launch the Windows Command Prompt in Administrator Mode and run this command:
 ```
 npm install --global --production windows-build-tools
 npm install -g bean-sdk
-bean install_bean_arduino_core
 
 Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
 Path:c:\Program Files (x86)\Arduino\
@@ -74,12 +75,14 @@ Bean Arduino core installed.
 
 Command completed.
 ```
-If you see this message:
+If you see a message like:
 ```
 Error: No compatible USB Bluetooth 4.0 device found!
 TypeError: Cannot read property 'controlTransfer' of undefined
 ```
-Install WinUSB according to https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
+Check that WinUSB has been installed according to 
+
+https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
 
 ****************************************************************************
 # Configuring the Bean+
