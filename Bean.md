@@ -63,19 +63,23 @@ https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.fzz
 ****************************************************************************
 # Resources
 
-* [unashield.fzpz](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.fzpz):
+* **[unashield.fzpz](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.fzpz):**
   Fritzing component / part for UnaShield
 
-* [beanplus.fzpz](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/beanplus.fzpz)
+* **[beanplus.fzpz](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/beanplus.fzpz):**
   Fritzing component / part for Bean+
 
-[unashield.svg](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.svg)
+* **[unashield.svg](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.svg):**
+  SVG vector graphic used to create Fritzing part for UnaShield
 
-[beanplus.svg](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/beanplus.svg)
+* **[beanplus.svg](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/beanplus.svg):**
+  SVG vector graphic used to create Fritzing part for Bean+
 
-[unashield.ai](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.ai)
+* **[unashield.ai](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.ai):**
+  Adobe Illustrator source for SVG graphic of UnaShield
 
-[beanplus.ai](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/beanplus.ai)
+* **[beanplus.ai](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/beanplus.ai):**
+  Adobe Illustrator source for SVG graphic of Bean+
 
 ****************************************************************************
 # Got questions or ideas?
