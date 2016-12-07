@@ -16,7 +16,7 @@ The **[LightBlue Bean+ by Punch Through](https://punchthrough.com/bean)** is a t
 
 0. And **Bluetooth 4.0,** supporting **iBeacon and Arduino flashing / log access over Bluetooth!**
 
-By adding the UnaShield to the Bean+, you'll get a self-powered sensing device that can send sensor data to the SIGFOX cloud for many days on a single charge!
+By adding the UnaShield to the Bean+, you create a self-powered sensing device that can send sensor data to the SIGFOX cloud for ***many days on a single charge!***
 
 You may order the Bean+ online from SeeedStudio.  They ship from Hong Kong and will arrive in Singapore within a week.
 
@@ -27,8 +27,20 @@ Here are the instructions for installing the Bean+ to be programmed from your Wi
 ***
 # Connecting the Bean+ to the UnaShield
 
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield-fritzing.png" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.jpg" width="500">
+
+https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.fzz
+
 ***
 # Installing the Bluetooth Dongle
+
+Mac users may skip this step.
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-install-driver.png" width="500">
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-list-devices.png" width="500">
 
 ***
 # Installing the Bean SDK
@@ -39,11 +51,18 @@ Here are the instructions for installing the Bean+ to be programmed from your Wi
 ***
 # Compiling and uploading an Arduino SIGFOX sketch
 
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/arduino-ide-bean.png" width="500">
+
 ***
-# Running the sketch
+# Running and debugging the sketch
 
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-debug.jpg" width="500">
 
-bean-unashield.fzz
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/slack-device.png" width="500">
+
+***
+# Resources
+
 unashield.fzpz
 beanplus.fzpz
 
@@ -53,23 +72,18 @@ beanplus.svg
 unashield.ai
 beanplus.ai
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/arduino-ide-bean.png" width="500">
+***
+# Got questions or ideas?
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-debug.jpg" width="500">
+Chat with us on the UnaMakers Slack group:
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield-fritzing.png" width="500">
+http://bit.ly/unamakers
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.jpg" width="500">
+Or chat with us over coffee at UnaCafe:
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/grove-dht.jpg" width="500">
+http://bit.ly/unacafe
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.jpg" width="500">
-
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/slack-device.png" width="500">
-
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-install-driver.png" width="500">
-
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-list-devices.png" width="500">
+****************************************************************************
 
 # Install Bean+ SDK for Windows
 
