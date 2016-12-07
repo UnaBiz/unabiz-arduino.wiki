@@ -38,6 +38,9 @@ https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.fzz
 
 **Mac users may skip this step**
 
+Install WinUSB according to this guide:
+https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
+
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-install-driver.png" width="500">
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-list-devices.png" width="500">
@@ -45,13 +48,61 @@ https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.fzz
 ****************************************************************************
 # Installing the Bean SDK
 
+https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
+https://punchthrough.com/bean/docs/guides/node-sdk/install-windows/
+
+Launch the Windows Command Prompt in Administrator Mode and run this command:
+```
+npm install --global --production windows-build-tools
+npm install -g bean-sdk
+bean install_bean_arduino_core
+
+Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
+Path:c:\Program Files (x86)\Arduino\
+Please re-open the Arduino app manually!
+Bean Arduino core installed.
+
+Command completed.
+```
+If you see this message:
+```
+Error: No compatible USB Bluetooth 4.0 device found!
+TypeError: Cannot read property 'controlTransfer' of undefined
+```
+Install WinUSB according to https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
+
 ****************************************************************************
 # Configuring the Bean+
+
+```
+C:\Users\guppy>bean install_bean_arduino_core
+
+Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
+Path:c:\Program Files (x86)\Arduino\
+Please re-open the Arduino app manually!
+readline.js:953
+throw err;
+^
+
+Error: EPERM: operation not permitted, mkdir 'c:\Program Files (x86)\Arduino\hardware\LightBlue-Bean'
+at Error (native)
+at Object.fs.mkdirSync (fs.js:922:18)
+at Object.mkdirsSync (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\fs-extra\lib\mkdirs\mkdirs-sync.js:29:9)
+at C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\build\cli\commands\install.js:133:10
+at openArduinoApp (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\build\cli\commands\install.js:63:5)
+at C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\build\cli\commands\install.js:124:5
+at Interface._onLine (readline.js:230:5)
+at Interface._line (readline.js:574:8)
+at Interface._ttyWrite (readline.js:851:14)
+at ReadStream.onkeypress (readline.js:119:10)
+```
 
 ****************************************************************************
 # Compiling and uploading an Arduino SIGFOX sketch
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/arduino-ide-bean.png" width="500">
+
+send_light_level.ino
 
 ****************************************************************************
 # Running and debugging the sketch
@@ -94,57 +145,6 @@ http://bit.ly/unacafe
 
 ****************************************************************************
 
-# Install Bean+ SDK for Windows
-
-https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
-https://punchthrough.com/bean/docs/guides/node-sdk/install-windows/
-https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
-
-Install WinUSB according to this guide:
-https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
-
-I have 3 Asus Bluetooth Dongles in my office, get from me if you need them
-
-Launch the Windows Command Prompt in Administrator Mode and run this command:
-```
-npm install --global --production windows-build-tools
-npm install -g bean-sdk
-bean install_bean_arduino_core
-
-Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
-Path:c:\Program Files (x86)\Arduino\
-Please re-open the Arduino app manually!
-Bean Arduino core installed.
-
-Command completed.
-```
-If you see this message:
-```
-Error: No compatible USB Bluetooth 4.0 device found!
-TypeError: Cannot read property 'controlTransfer' of undefined
-```
-Install WinUSB according to https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
-
-C:\Users\guppy>bean install_bean_arduino_core
-
-Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
-Path:c:\Program Files (x86)\Arduino\
-Please re-open the Arduino app manually!
-readline.js:953
-throw err;
-^
-
-Error: EPERM: operation not permitted, mkdir 'c:\Program Files (x86)\Arduino\hardware\LightBlue-Bean'
-at Error (native)
-at Object.fs.mkdirSync (fs.js:922:18)
-at Object.mkdirsSync (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\node_modules\fs-extra\lib\mkdirs\mkdirs-sync.js:29:9)
-at C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\build\cli\commands\install.js:133:10
-at openArduinoApp (C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\build\cli\commands\install.js:63:5)
-at C:\Users\guppy\AppData\Roaming\npm\node_modules\bean-sdk\build\cli\commands\install.js:124:5
-at Interface._onLine (readline.js:230:5)
-at Interface._line (readline.js:574:8)
-at Interface._ttyWrite (readline.js:851:14)
-at ReadStream.onkeypress (readline.js:119:10)
 
 C:\Users\guppy>bean scan
 
