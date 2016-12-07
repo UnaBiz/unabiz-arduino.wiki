@@ -58,23 +58,24 @@ You should see **Zadig** screens like the below, for loading the WinUSB driver f
 ****************************************************************************
 # Installing the Bean SDK
 
-Follow the instructions here to install the **Bean SDK,** which includes command-line tools for browsing and updating your Bean+ via Bluetooth:
+Follow the instructions here to install the **Bean SDK,** which includes command-line tools for browsing and flashing our Bean+ via Bluetooth:
 
-Windows: https://punchthrough.com/bean/docs/guides/node-sdk/install-windows/
-Mac: https://punchthrough.com/bean/docs/guides/node-sdk/install-osx/
+**Windows:** https://punchthrough.com/bean/docs/guides/node-sdk/install-windows/
 
-Launch the Windows Command Prompt in Administrator Mode and run this command:
+**Mac:** https://punchthrough.com/bean/docs/guides/node-sdk/install-osx/
+
+Remember to run the commands in Windows Administrator Mode.  You should see this:
 ```
 npm install --global --production windows-build-tools
 npm install -g bean-sdk
 
 Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
-Path:c:\Program Files (x86)\Arduino\
+Path:
+c:\Program Files (x86)\Arduino\
 Please re-open the Arduino app manually!
 Bean Arduino core installed.
-
-Command completed.
 ```
+
 If you see a message like:
 ```
 Error: No compatible USB Bluetooth 4.0 device found!
@@ -87,7 +88,11 @@ https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
 ****************************************************************************
 # Configuring the Bean+
 
+Continue with the **Scan And Locate** instructions here to find our Bean+ over Bluetooth:
 
+https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
+
+You should see something like this:
 ```
 C:\>bean scan
 
@@ -98,14 +103,17 @@ Name: Bean+
 Address: 987bf3582ce7
 Advertised Services: a495ff10c5b14b44b5121370f02d74de
 Command completed.
-Quitting gracefully...
-Done.
 ```
+
+Every Bean+ has a unique ID like `987bf3582ce7` and we need to include this ID whenever we access the Bean+ via Bluetooth.  For convenience, we may give the Bean+ a name that's easier to type:
 
 ```
 bean rename lupyuenbean1 -a 987bf3582ce7
 ```
 
+This means look for the Bean+ with address `987bf3582ce7` and rename it to `lupyuenbean1`.  From now, we may refer to our bean through `-n lupyuenbean1` instead of the hard-to-recall address.
+
+Run the command above, change `lupyuenbean1` and `987bf3582ce7` to your own values.  You should see something like this:
 ```
 Found device with name/address: 987bf3582ce7
 Connected!
@@ -118,17 +126,15 @@ Done.
 ****************************************************************************
 # Updating the Bean+ firmware
 
+Run this command to update the Bean+ firmware:
 ```
 bean -n lupyuenbean1 program_firmware
 ```
+where `lupyuenbean1` is the name of our Bean+.
 
+We should see:
 ```
-2016-12-06T06:17:55.036Z INFO Setting scan timeout: 15 seconds
-noble warning: unknown handle 64 disconnected!
-2016-12-06T06:17:56.046Z INFO Starting to scan...
-
 Found device with name/address: lupyuenbean1/987bf3592ae0
-2016-12-06T06:17:56.203Z INFO No longer scanning...
 2016-12-06T06:17:56.207Z INFO Connecting to device: lupyuenbean1
 2016-12-06T06:17:56.629Z INFO Looking up services for device: lupyuenbean1
 ...
