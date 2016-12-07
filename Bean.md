@@ -27,11 +27,12 @@ Here are the instructions for installing the Bean+ to be programmed from your Wi
 ****************************************************************************
 # Connecting the Bean+ to the UnaShield
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.jpg" width="500">
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.jpg" width="800">
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield-fritzing.png" width="500">
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield-fritzing.png" width="1024">
 
 Check the Fritzing file for details:
+
 https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.fzz
 
 ****************************************************************************
@@ -102,6 +103,7 @@ bean rename lupyuenbean1 -a 987bf3582ce7
 This means look for the Bean+ with address `987bf3582ce7` and rename it to `lupyuenbean1`.  From now, we may refer to our bean through `-n lupyuenbean1` instead of the hard-to-recall address.
 
 Run the command above, change `lupyuenbean1` and `987bf3582ce7` to your own values.  You should see something like this:
+
 ```
 Found device with name/address: 987bf3582ce7
 Connected!
@@ -113,12 +115,15 @@ Command completed.
 # Updating the Bean+ firmware
 
 Run this command to update the Bean+ firmware:
+
 ```
 bean -n lupyuenbean1 program_firmware
 ```
+
 where `lupyuenbean1` is the name of our Bean+.
 
 We should see:
+
 ```
 Found device with name/address: lupyuenbean1/987bf3592ae0
 2016-12-06T06:17:56.207Z INFO Connecting to device: lupyuenbean1
@@ -158,7 +163,12 @@ Command completed.
 ****************************************************************************
 # Compiling and uploading an Arduino SIGFOX sketch
 
-????
+Continue with the **Associate With Arduino** steps described here:
+
+https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
+
+This updates the Arduino system libraries to include the Bean+ libraries.
+
 ```
 C:\> bean install_bean_arduino_core
 Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
@@ -191,9 +201,9 @@ C:\Program Files (x86)\Arduino\hardware\LightBlue-Bean\avr\libraries\SoftwareSer
 or on Mac:
 
 ```
-???
+/Applications/Arduino.app/Contents/Java/hardware/LightBlue-Bean/avr/libraries/SoftwareSerial/SoftwareSerial.h
 
-???
+/Applications/Arduino.app/Contents/Java/hardware/LightBlue-Bean/avr/libraries/SoftwareSerial/SoftwareSerial.cpp
 ```
 
 Why is this needed? We'll explain below under **Serial Receive Issue**
@@ -242,8 +252,58 @@ where `lupyuenbean1` is the name of your Bean+.  You should see:
 When the compiled program has been uploaded to the Bean+, the sketch will start running immediately.  We may see the Arduino log by connecting over Bluetooth with this command:
 
 ```
-bean log_serial -n lupyuen1
+bean log_serial -n lupyuenbean1
 ```
+
+You should see this:
+
+```
+Found device with name/address: lupyuen1/583dc23b1c194d3cbff3443b85db51b1
+Connected!
+Logging serial data...
+<< 3e
+ - Radiocrafts.sendBuffer: response:
+ - Radiocrafts.sendBuffer: ff
+>> ff
+<< 3e
+ - Radiocrafts.sendBuffer: response:
+ - Set frequency result =
+ - Getting frequency (expecting 3)...
+ - Radiocrafts.sendBuffer: 5900
+>> 59 00
+<< 3e
+ - Radiocrafts.sendBuffer: response:
+ - Frequency (expecting 3) =
+light_level=498
+
+Running loop #0
+ - Radiocrafts.sendBuffer: 55
+>> 55
+<< 00 3e
+ - Radiocrafts.sendBuffer: response: 00
+ - Radiocrafts.getTemperature: returned -128
+ - Message.addField: ctr=0
+ - Message.addField: lig=498
+ - Message.addField: tmp=-128
+ - Radiocrafts.sendMessage: 001c8653,920e000027317413b05100fb
+ - Radiocrafts.sendBuffer: 58
+>> 58
+<<
+ - Radiocrafts.sendBuffer: response:
+ - Radiocrafts.exitCommandMode: OK
+ - Radiocrafts.sendBuffer: 0c920e000027317413b05100fb
+>> 0c 92 0e 00 00 27 31 74 13 b0 51 00 fb
+<<
+ - Radiocrafts.sendBuffer: response:
+```
+
+Note that the first few lines of the log may be missing. That's because the sketch started running the moment that the transmission of the program code has completed.
+
+For Arduino Uno and most other Arduino boards, when we use Serial Monitor to connect to the default serial port (D0, D1), the sketch will automatically restart so that we can see the start of the log.  This restart doesn't happen on the Bean+.  
+
+(FYI: On the Bean+, you may use D0 and D1 for connecting your sensors because D0 and D1 are not reserved for the default serial port.  When you call `Serial.print` on Bean+, it actually gets routed to the Bluetooth logging interface.)
+
+You may also troubleshoot your programs through Slack as usual:
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/slack-device.png" width="400">
 
@@ -255,9 +315,14 @@ bean log_serial -n lupyuen1
 ****************************************************************************
 # Out of memory?
 
+If your sketch contains too much program code or data, you may exhaust the available runtime memory without any warnings.  The Bean+, like the Arduino Uno, has only **2 KB of dynamic memory.**
+
+The following commands may help you to find out the biggest chunks of code/data and slim them down.
+
 ```
-→ ~/Library/Arduino15/packages/arduino/tools/avr-gcc/4.9.2-atmel3.5.3-arduino2/avr/bin/readelf -a -z -W -g -I -t /var/folders/gp/jb0b68fn3b187mgyyrjml3km0000gn/T/build7cf9eadc19be45730de287bcbfcb7ca8.tmp/send-light-level-161203a.ino.elf
-→ ~/Library/Arduino15/packages/arduino/tools/avr-gcc/4.9.2-atmel3.5.3-arduino2/avr/bin/readelf -w /var/folders/gp/jb0b68fn3b187mgyyrjml3km0000gn/T/build7cf9eadc19be45730de287bcbfcb7ca8.tmp/send-light-level-161203a.ino.elf
+~/Library/Arduino15/packages/arduino/tools/avr-gcc/4.9.2-atmel3.5.3-arduino2/avr/bin/readelf -a -z -W -g -I -t /var/folders/gp/jb0b68fn3b187mgyyrjml3km0000gn/T/build7cf9eadc19be45730de287bcbfcb7ca8.tmp/send-light-level-161203a.ino.elf
+
+~/Library/Arduino15/packages/arduino/tools/avr-gcc/4.9.2-atmel3.5.3-arduino2/avr/bin/readelf -w /var/folders/gp/jb0b68fn3b187mgyyrjml3km0000gn/T/build7cf9eadc19be45730de287bcbfcb7ca8.tmp/send-light-level-161203a.ino.elf
 ```
 
 ****************************************************************************
