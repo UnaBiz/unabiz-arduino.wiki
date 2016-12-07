@@ -64,10 +64,10 @@ Follow the instructions here to install the **Bean SDK,** which includes command
 
 **Mac:** https://punchthrough.com/bean/docs/guides/node-sdk/install-osx/
 
-Remember to run the commands in Windows Administrator Mode.  You should see this:
+On Windows, remember to run the commands in "Run As Administrator" mode.  You should see this:
 ```
-npm install --global --production windows-build-tools
-npm install -g bean-sdk
+C:\> npm install --global --production windows-build-tools
+C:\> npm install -g bean-sdk
 
 Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
 Path:
@@ -119,8 +119,6 @@ Found device with name/address: 987bf3582ce7
 Connected!
 Renaming Bean to: lupyuenbean1
 Command completed.
-Quitting gracefully...
-Done.
 ```
 
 ****************************************************************************
@@ -174,20 +172,15 @@ Command completed.
 
 
 ```
-C:\Users\guppy>bean install_bean_arduino_core
-```
-
-```
+C:\> bean install_bean_arduino_core
 Where is Arduino core installed? (ex. C:\Program Files(x86)\Arduino\)
 Path:
-```
-
-```
 c:\Program Files (x86)\Arduino\
 ```
 
+If you see an error like:
 `Error: EPERM: operation not permitted, mkdir 'c:\Program Files (x86)\Arduino\hardware\LightBlue-Bean'`
-check admin mode
+make sure that you are running the command in "Run As Administrator" mode.
 
 send-light-level.ino
 
@@ -196,11 +189,22 @@ C:\Program Files (x86)\Arduino\hardware\LightBlue-Bean\avr\libraries\SoftwareSer
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/arduino-ide-bean.png" width="500">
 
 ```
-bean program_sketch -n lupyuen1 send-light-level
+bean program_sketch -n lupyuenbean1 send-light-level
+```
+
+```
+2016-12-02T20:40:35.300Z INFO Connecting to device: lupyuenbean1
+2016-12-02T20:40:38.765Z INFO Sketch upload started!
+2016-12-02T20:40:40.143Z INFO Sending Bean sketch block: 0/94
+2016-12-02T20:40:40.347Z INFO Sending Bean sketch block: 1/94
+2016-12-02T20:40:40.551Z INFO Sending Bean sketch block: 2/94
+...
+2016-12-02T20:40:59.374Z INFO Sending Bean sketch block: 94/94
+2016-12-02T20:40:59.547Z INFO Sketch upload complete!
+2016-12-02T20:40:59.548Z INFO Sketch completed successfully!
 ```
 ****************************************************************************
 # Running and debugging the sketch
-
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-debug.jpg" width="500">
 
