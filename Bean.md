@@ -76,7 +76,7 @@ https://punchthrough.com/bean/docs/guides/node-sdk/ble-dongle-setup/
 ****************************************************************************
 # Configuring the Bean+
 
-Continue with the **Scan And Locate** instructions here to find our Bean+ over Bluetooth:
+Switch on the Bean+ and continue with the **Scan And Locate** instructions here to find our Bean+ over Bluetooth:
 
 https://punchthrough.com/bean/docs/guides/getting-started/cli-loader/
 
@@ -167,7 +167,11 @@ c:\Program Files (x86)\Arduino\
 ```
 
 If you see an error like:
-`Error: EPERM: operation not permitted, mkdir 'c:\Program Files (x86)\Arduino\hardware\LightBlue-Bean'`
+
+```
+Error: EPERM: operation not permitted, mkdir 'c:\Program Files (x86)\Arduino\hardware\LightBlue-Bean'
+```
+
 make sure that you are running the command in "Run As Administrator" mode.
 
 Copy the contents of these 2 files:
@@ -178,14 +182,19 @@ https://raw.githubusercontent.com/UnaBiz/media/master/unabiz-arduino/SoftwareSer
 
 and overwrite these 2 files on Windows:
 
-`C:\Program Files (x86)\Arduino\hardware\LightBlue-Bean\avr\libraries\SoftwareSerial\SoftwareSerial.h`
+```
+C:\Program Files (x86)\Arduino\hardware\LightBlue-Bean\avr\libraries\SoftwareSerial\SoftwareSerial.h
 
-`C:\Program Files (x86)\Arduino\hardware\LightBlue-Bean\avr\libraries\SoftwareSerial\SoftwareSerial.cpp`
+C:\Program Files (x86)\Arduino\hardware\LightBlue-Bean\avr\libraries\SoftwareSerial\SoftwareSerial.cpp
+```
 
 or on Mac:
 
-`???`
-`???`
+```
+???
+
+???
+```
 
 Why is this needed? We'll explain below under **Serial Receive Issue**
 
@@ -199,16 +208,18 @@ Unzip the file and open the example sketch in the Arduino IDE:
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/arduino-ide-bean.png" width="500">
 
-Select **Bean+** as the Arduino board.  You don't need to select the port.
+Click **Tools -> Board -> LightBlue Bean+** to select Bean+ as the Arduino board.  You don't need to select the port.
 
-In the Arduino IDE button bar, click **Verify** and **Upload***
+In the Arduino IDE button bar, click **Verify** and **Upload**
 
 Normally this would cause the compiled program to be uploaded into the Arduino flash memory. But on the Bean+, the compiled program is actually stored in your Windows PC or Mac, waiting to be transmitted to your Bean+.
 
 Run this command to transmit the compiled program for `send-light-level` to your Bean+ via Bluetooth:
+
 ```
 bean program_sketch -n lupyuenbean1 send-light-level
 ```
+
 where `lupyuenbean1` is the name of your Bean+.  You should see:
 
 ```
@@ -228,9 +239,12 @@ where `lupyuenbean1` is the name of your Bean+.  You should see:
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-debug.jpg" width="500">
 
+When the compiled program has been uploaded to the Bean+, the sketch will start running immediately.  We may see the Arduino log by connecting over Bluetooth with this command:
+
 ```
 bean log_serial -n lupyuen1
 ```
+
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/slack-device.png" width="400">
 
 ****************************************************************************
