@@ -24,7 +24,7 @@ https://www.seeedstudio.com/LightBlue-Bean%2B-p-2740.html
 
 Here are the instructions for installing the Bean+ to be programmed from your Windows PC or Mac, and for connecting the UnaShield to your Bean+.  Although the instructions provided below were meant for the Windows platform, the steps for the Mac are similar and simpler.  In fact, I feel that the Bean+ works better with a Mac.
 
-***
+****************************************************************************
 # Connecting the Bean+ to the UnaShield
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield-fritzing.png" width="500">
@@ -33,46 +33,51 @@ Here are the instructions for installing the Bean+ to be programmed from your Wi
 
 https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-unashield.fzz
 
-***
+****************************************************************************
 # Installing the Bluetooth Dongle
 
-Mac users may skip this step.
+**Mac users may skip this step**
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-install-driver.png" width="500">
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/zadig-list-devices.png" width="500">
 
-***
+****************************************************************************
 # Installing the Bean SDK
 
-***
+****************************************************************************
 # Configuring the Bean+
 
-***
+****************************************************************************
 # Compiling and uploading an Arduino SIGFOX sketch
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/arduino-ide-bean.png" width="500">
 
-***
+****************************************************************************
 # Running and debugging the sketch
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/bean-debug.jpg" width="500">
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/slack-device.png" width="500">
 
-***
+****************************************************************************
 # Resources
 
-unashield.fzpz
-beanplus.fzpz
+* [unashield.fzpz](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.fzpz):
+  Fritzing component / part for UnaShield
 
-unashield.svg
-beanplus.svg
+* [beanplus.fzpz](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/beanplus.fzpz)
+  Fritzing component / part for Bean+
 
-unashield.ai
-beanplus.ai
+[unashield.svg](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.svg)
 
-***
+[beanplus.svg](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/beanplus.svg)
+
+[unashield.ai](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.ai)
+
+[beanplus.ai](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/beanplus.ai)
+
+****************************************************************************
 # Got questions or ideas?
 
 Chat with us on the UnaMakers Slack group:
