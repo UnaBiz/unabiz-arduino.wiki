@@ -2,19 +2,19 @@
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unatumbler.jpg" width="500">
 
-The *[LightBlue Bean+ by Punch Through](https://punchthrough.com/bean)* is a tiny Arduino-compatible board with built-in:
+The **[LightBlue Bean+ by Punch Through](https://punchthrough.com/bean)** is a tiny Arduino-compatible board with built-in:
 
-*0. Lithium battery (600mAh)*
+0. **Lithium battery (600mAh)**
 
-*0. Accelerometer*
+0. **Accelerometer**
 
-*0. Temperature sensor*
+0. **Temperature sensor**
 
-*0. 2 ports for Grove sensors*
+0. **2 ports for Grove sensors**
 
-*0. RGB LED*
+0. **RGB LED**
 
-*0. And Bluetooth 4.0, supporting iBeacon and Arduino flashing / log access over Bluetooth!*
+0. And **Bluetooth 4.0,** supporting **iBeacon and Arduino flashing / log access over Bluetooth!**
 
 By adding the UnaShield to the Bean+, you'll get a self-powered sensing device that can send sensor data to the SIGFOX cloud for many days on a single charge!
 
