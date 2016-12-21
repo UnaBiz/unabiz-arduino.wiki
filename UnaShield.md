@@ -7,7 +7,7 @@ UnaShield is an Arduino Shield with a SIGFOX transceiver module that is compatib
 The UnaBiz team has built an Arduino library for the UnaShield, the source code may be found here: https://github.com/UnaBiz/unabiz-arduino
 
 Here's a sample program / sketch that sends data to the SIGFOX cloud using the Arduino library:
-https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTest/DemoTest.ino
+https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/send-light-level/send-light-level.ino
 
 We have used the UnaShield and the Arduino library in our own projects, such as our GPS tracker:
 https://github.com/UnaBiz/sigfox-tracker
