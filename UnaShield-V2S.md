@@ -19,7 +19,11 @@ bool Wisol::getTemperature(float &temperature) {
 previously it was `int` now its `float`.  everything else is the same
 
 Demo programs for the sensors:
+
 https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/temperature-sensor
+
 https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/accelerometer-sensor
+
 https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/button-sensor
+
 https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/grove-sensor
