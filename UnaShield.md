@@ -74,6 +74,16 @@ By adding the UnaShield to the Bean+, you create a self-powered sensing device t
 
 Check out https://github.com/UnaBiz/unabiz-arduino/wiki/Bean
 
+## Wisol SIGFOX module is now supported
+
+To use the Wisol module, just declare the transceiver as follows:
+
+```
+static Wisol transceiver(country, useEmulator, device, echo);
+```
+
+All other functions are the same, except that `getTemperature` now returns a `float` instead of `int`.
+
 ## Got questions or ideas?
 
 Chat with us on the UnaMakers Slack group:
