@@ -4,7 +4,7 @@
 
 Check this Arduino sketch for sending SIGFOX messages:
 
-https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino
+<span style="font-size: smaller">https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino</span>
 
 To declare a UnaShield V2S transceiver for sending SIGFOX messages:
 
@@ -14,13 +14,15 @@ static UnaShieldV2S transceiver(country, useEmulator, device, echo);
 
 ### Sending a raw message
 
-That's how we send a message:
+To send a raw message of up to 12 bytes:
+
 ```
 transceiver.sendMessage("0102030405060708090a0b0c");
 ```
-### Sending a structured message
 
-`UnaShieldV2S` is actually an alias to the `Wisol` class.  
+This sends a SIGFOX message containing the bytes `0x01 0x02 0x03 0x04 0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c`
+
+### Sending a structured message
 
 ### Decoding a structured message
 
@@ -35,9 +37,11 @@ The only changes to the interface is for
 bool Wisol::getTemperature(float &temperature)
 ```
 
-Previously it was `int` now its `float`.  Everything else is the same.
+Previously it was `int` now its `float`.  Everything else is the same.  The class `UnaShieldV2S` is an alias to the `Wisol` class.  
 
-### Demo programs for UnaShield V2S sensors
+### Demo sketches for UnaShield V2S sensors
+
+The following Arduino sketches show how we may access the other sensors on the UnaShield V2S.
 
 * Temperature, humidity, pressure sensors:
 
