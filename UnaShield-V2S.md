@@ -69,18 +69,18 @@ Previously it was `int`, now it's `float`.  The class `UnaShieldV2S` is an alias
 
 The following Arduino sketches show how we may access the other sensors on the UnaShield V2S:
 
-* Temperature, humidity, barometric pressure sensors:
+* **Temperature, humidity, barometric pressure sensors:**
 
   https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/temperature-sensor
 
-* Accelerometer sensor:
+* **Accelerometer sensor:**
 
   https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/accelerometer-sensor
 
-* Button sensor:
+* **Button sensor:**
 
   https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/button-sensor
 
-* Grove sensor (Grove Light Sensor):
+* **Grove sensor** (Grove Light Sensor):
 
   https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/grove-sensor
