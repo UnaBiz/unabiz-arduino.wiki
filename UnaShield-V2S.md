@@ -26,7 +26,7 @@ Refer to this sample Arduino sketch for sending SIGFOX messages:
 
 To declare a UnaShield V2S `transceiver` object for sending SIGFOX messages:
 
-```
+```arduino
 static const String device = "g88pi";       //  Set this to your device name if you're using UnaBiz Emulator.
 static const bool useEmulator = false;      //  Set to true if using UnaBiz Emulator.
 static const bool echo = true;              //  Set to true if the SIGFOX library should display the executed commands.
@@ -44,7 +44,7 @@ The following sections explain how to use the `transceiver.sendMessage` method t
 
 To send a raw message of up to 12 bytes:
 
-```
+```arduino
 transceiver.sendMessage("0102030405060708090a0b0c");  //  Send raw message.
 delay(10000);                                         //  Wait 10 seconds.
 ```
@@ -57,14 +57,14 @@ Note that we may not send two messages within 10 seconds due to the SIGFOX rate 
 
 To send a message containing a text string of up to 12 ASCII characters:
 
-```
+```arduino
 transceiver.sendString("123456789abc");  //  Send text message.
 delay(10000);                            //  Wait 10 seconds.
 ```
 
 This sends a SIGFOX message containing the bytes `0x31 0x32 0x33 0x34 0x35 0x36 0x37 0x38 0x39 0x61 0x62 0x63`. This is equivalent to calling:
 
-```
+```arduino
 transceiver.sendMessage("313233343536373839616263");  //  Send raw message.
 delay(10000);                                         //  Wait 10 seconds.
 ```
@@ -73,7 +73,7 @@ delay(10000);                                         //  Wait 10 seconds.
 
 The `unabiz-arduino` library includes a `Message` class that allows us to send structured messages containing up to 3 data fields.  The `Message` class is used like this:
 
-```
+```arduino
   Message msg(transceiver);          //  Will contain the structured sensor data.
   msg.addField("ctr", counter);      //  4 bytes for the counter.
   msg.addField("tmp", temperature);  //  4 bytes for the temperature.
@@ -107,7 +107,7 @@ At UnaBiz we use `decodeMessage` to decode the structured messages when displayi
 
 An Arduino sketch built for UnaShield V1 (Radiocrafts) can run on UnaShield V2S (Wisol) with virtually no changes.  The only change to the interface is for
 
-```
+```arduino
 bool Wisol::getTemperature(float &temperature)
 ```
 
