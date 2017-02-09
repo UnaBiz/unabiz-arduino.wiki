@@ -45,7 +45,8 @@ The following sections explain how to use the `transceiver.sendMessage` method t
 To send a raw message of up to 12 bytes:
 
 ```
-transceiver.sendMessage("0102030405060708090a0b0c");
+transceiver.sendMessage("0102030405060708090a0b0c");  //  Send raw message.
+delay(10000);                                         //  Wait 10 seconds.
 ```
 
 This sends a SIGFOX message containing the bytes `0x01 0x02 0x03 0x04 0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c`.
@@ -57,13 +58,15 @@ Note that we may not send two messages within 10 seconds due to the SIGFOX rate 
 To send a message containing a text string of up to 12 ASCII characters:
 
 ```
-transceiver.sendString("123456789abc");
+transceiver.sendString("123456789abc");  //  Send text message.
+delay(10000);                            //  Wait 10 seconds.
 ```
 
 This sends a SIGFOX message containing the bytes `0x31 0x32 0x33 0x34 0x35 0x36 0x37 0x38 0x39 0x61 0x62 0x63`. This is equivalent to calling:
 
 ```
-transceiver.sendMessage("313233343536373839616263");
+transceiver.sendMessage("313233343536373839616263");  //  Send raw message.
+delay(10000);                                         //  Wait 10 seconds.
 ```
 
 ## Sending a structured message
@@ -79,6 +82,7 @@ The `unabiz-arduino` library includes a `Message` class that allows us to send s
   if (msg.send()) {                  //  Send the message.
     successCount++;                  //  If successful, count the message sent successfully.
   }
+  delay(10000);                      //  Wait 10 seconds.
 ```
 
 Each `addField(name, value)` method adds a data field to the message:
