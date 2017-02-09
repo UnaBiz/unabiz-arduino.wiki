@@ -69,7 +69,7 @@ Previously it was `int` now its `float`.  Everything else is the same.  The clas
 
 The following Arduino sketches show how we may access the other sensors on the UnaShield V2S:
 
-* Temperature, humidity, pressure sensors:
+* Temperature, humidity, barometric pressure sensors:
 
   https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/temperature-sensor
 
