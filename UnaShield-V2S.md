@@ -8,7 +8,7 @@
 
 0. Launch the Arduino integrated development environment. Click **Sketch** -> **Include Library** -> **Add .ZIP Library**
 
-0. Select the downloaded zip file.  You should see `unabiz-arduino` or `unabiz-arduino-master` when you click **File** -> **Examples**.
+0. Select the downloaded zip file.  After the installation you should see `unabiz-arduino` or `unabiz-arduino-master` when you click **File** -> **Examples**.
 
 More details on installing Arduino libraries: https://www.arduino.cc/en/Guide/Libraries
 
