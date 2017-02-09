@@ -137,53 +137,53 @@ The following Arduino sketches show how we may access the other sensors on the U
 
 ## Format of structured message
 
-Each structured message contains 1 to 3 data fields of 4 bytes each:
+* Each structured message contains 1 to 3 data fields of 4 bytes each:
 
-**Structured Message: (12 bytes)**
+  **Structured Message: (12 bytes)**
 
-Data Field 1 (mandatory) | Data Field 2 (optional) | Data Field 3 (optional)
-:---: | :---: | :---:
-_4 bytes_ | _4 bytes_ | _4 bytes_
+  Data Field 1 (mandatory) | Data Field 2 (optional) | Data Field 3 (optional)
+  :---: | :---: | :---:
+  _4 bytes_ | _4 bytes_ | _4 bytes_
 
-Each data field contains 2 bytes for the field name (e.g. `ctr`), followed by 2 bytes for the field value (`int, float` or `String`):
+* Each data field contains 2 bytes for the field name (e.g. `ctr`), followed by 2 bytes for the field value (`int, float` or `String`):
 
-**Data Field: (4 bytes)**
+  **Data Field: (4 bytes)**
 
-Field Name | Field Value
-:---: | :---: | :---:
-_2 bytes_ | _2 bytes_
+  Field Name | Field Value
+  :---: | :---: | :---:
+  _2 bytes_ | _2 bytes_
 
-Field name consists of 1 to 3 lowercase letters or digits, packed as 5 bits each.
+* Field name consists of 1 to 3 lowercase letters or digits, packed as 5 bits each.
 
-**Field Name / String Value Encoding: (2 bytes)**
+  **Field Name / String Value Encoding: (2 bytes)**
 
-First Letter/Digit | Second Letter/Digit | Third Letter/Digit | Unused
-:---: | :---: | :---: | :---:
-_5 bits_ | _5 bits_  | _5 bits_  | _1 bit_
+  First Letter/Digit | Second Letter/Digit | Third Letter/Digit | Unused
+  :---: | :---: | :---: | :---:
+  _5 bits_ | _5 bits_  | _5 bits_  | _1 bit_
 
-A letter/digit is mapped to 5 bits as follows:
+* A letter/digit is mapped to 5 bits as follows:
 
-**Letter/Digit Encoding: (5 bits)**
+  **Letter/Digit Encoding: (5 bits)**
 
-Letter/Digit | Value
-:---: | :---:
-_End of field name_ | 0
-a | 1
-b | 2
-... | ...
-z | 26
-0 | 27
-1 | 28
-... | ...
-9 | 36
+  Letter/Digit | Value
+  :---: | :---:
+  _End of field name_ | 0
+  a | 1
+  b | 2
+  ... | ...
+  z | 26
+  0 | 27
+  1 | 28
+  ... | ...
+  9 | 36
 
-Field value is encoded as follows:
+* Field value is encoded into 2 bytes as follows:
 
-**Field Value: (2 bytes)**
+  **Field Value: (2 bytes)**
 
-Field Type | Encoding
-:---: | :---
-`int` | 16-bit integer
-`float` | Multiply value by 10 and encode as 16-bit integer
-`String` | Use **Field Name / String Value Encoding** above
+  Field Type | Encoding
+  :---: | :---
+  `int` | 16-bit integer
+  `float` | Multiply value by 10 and encode as 16-bit integer
+  `String` | Use **Field Name / String Value Encoding** above
 
