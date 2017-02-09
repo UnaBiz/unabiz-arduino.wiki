@@ -2,6 +2,8 @@
 
 ## Installing the `unabiz-arduino` library
 
+To install the `unabiz-arduino` library for sending SIGFOX messages:
+
 0. Browse to https://github.com/UnaBiz/unabiz-arduino
 
 0. Click **Clone Or Download** then **Download Zip**
