@@ -209,7 +209,7 @@ The structured message format was created such that all 12 bytes in a SIGFOX mes
 
   Field Type | Encoding
   :---: | :---
-  `int` | 16-bit integer
+  `int` | Multiply value by 10 and encode as 16-bit integer
   `float` | Multiply value by 10 and encode as 16-bit integer
   `String` | Use **Field Name / String Value Encoding** above
 
