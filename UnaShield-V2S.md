@@ -71,7 +71,7 @@ delay(10000);                                         //  Wait 10 seconds.
 
 ## Sending a structured message
 
-The `unabiz-arduino` library includes a `Message` class that allows us to send structured messages containing up to 3 data fields.  The `Message` class is used like this:
+The `unabiz-arduino` library includes a `Message` class that allows us to send structured messages containing up to 3 data fields, packed into a 12-byte SIGFOX message.  The `Message` class is used like this:
 
 ```arduino
   Message msg(transceiver);          //  Will contain the structured sensor data.
@@ -87,7 +87,7 @@ The `unabiz-arduino` library includes a `Message` class that allows us to send s
 
 Each `addField(name, value)` method adds a data field to the message:
 
-* `name`: Name of data field, up to 3 lowercase letters allowed
+* `name`: Name of data field, up to 3 lowercase letters or digits allowed
 
 * `value`: Value of data field of type `int`, `float` or `String` (up to 3 characters)
 
@@ -136,6 +136,8 @@ The following Arduino sketches show how we may access the other sensors on the U
   https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/grove-sensor
 
 ## Format of structured message
+
+The structured message format was created such that all 12 bytes in a SIGFOX message could be used to transmit 3 fields efficiently, including a 3-letter field name (e.g. `ctr`).  The field name is included so that any generic IoT platform (e.g. Amazon Web Services IoT) could decode the fields and refer to the fields by name for IoT rules, alerts, dashboards and other types of IoT data processing.
 
 * Each structured message contains 1 to 3 data fields of 4 bytes each:
 
