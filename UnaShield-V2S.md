@@ -12,7 +12,7 @@ To declare a UnaShield V2S `transceiver` object for sending SIGFOX messages:
 static UnaShieldV2S transceiver(country, useEmulator, device, echo);
 ```
 
-Use the `transceiver.sendMessage` method to send a raw SIGFOX message, or use the `Message` class to send a structured message.
+The following sections explain how to use the `transceiver.sendMessage` method to send a raw SIGFOX message, and the `Message` class to send a structured message.
 
 ## Sending a raw message
 
