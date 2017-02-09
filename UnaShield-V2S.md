@@ -26,6 +26,7 @@ Note that we may not send two messages within 10 seconds due to the SIGFOX rate 
 
 ## Sending a structured message
 
+The `unabiz-arduino` library includes a `Message` class that allows us to send structured messages with up to 3 data fields.  The `Message` class is used like this:
 
 ```
   Message msg(transceiver);          //  Will contain the structured sensor data.
@@ -38,9 +39,17 @@ Note that we may not send two messages within 10 seconds due to the SIGFOX rate 
   }
 ```
 
+Each `addField(name, value)` method adds a data field to the message:
+
+* `name`: Name of data field, up to 3 lowercase letters allowed
+
+* `value`: Value of data field of type `int`, `float` or `String` (up to 3 characters)
+
+This transmits an encoded message that looks like `920e5a00b051680194597b00`.  The 12-byte encoded message contains the field names `ctr, tmp, vlt` as well as the field values.
+
 ## Decoding a structured message
 
-To decode a structured message, refer to the Node.js / JavaScript function `decodeMessage` here:
+To decode a structured message at our server, refer to the Node.js / JavaScript function `decodeMessage` here:
 
 https://github.com/lupyuen/AWSIOT/blob/master/nodejs/ProcessSIGFOXMessage.js
 
@@ -56,7 +65,7 @@ Previously it was `int` now its `float`.  Everything else is the same.  The clas
 
 ## Demo sketches for UnaShield V2S sensors
 
-The following Arduino sketches show how we may access the other sensors on the UnaShield V2S.
+The following Arduino sketches show how we may access the other sensors on the UnaShield V2S:
 
 * Temperature, humidity, pressure sensors:
 
