@@ -16,7 +16,7 @@ More details on installing Arduino libraries: https://www.arduino.cc/en/Guide/Li
 
 ## Sample sketch for UnaShield V2S
 
-Check this sample Arduino sketch for sending SIGFOX messages:
+Refer to this sample Arduino sketch for sending SIGFOX messages:
 
 <span style="font-size: smaller">https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino</span>
 
