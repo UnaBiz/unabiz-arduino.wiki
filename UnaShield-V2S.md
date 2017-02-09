@@ -103,6 +103,8 @@ At UnaBiz we use `decodeMessage` to decode the structured messages when displayi
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/decode-message-slack.jpg" height="300">
 
+The Structured Message Format is described below.
+
 ## Changes from `UnaShieldV1` interface to `UnaShieldV2S`
 
 An Arduino sketch built for UnaShield V1 (Radiocrafts) can run on UnaShield V2S (Wisol) with virtually no changes.  The only change to the interface is for
