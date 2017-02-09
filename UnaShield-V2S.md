@@ -2,7 +2,7 @@
 
 This page explains how to send SIGFOX messages with the UnaShield V2S Arduino Shield and read the onboard sensors.
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashieldv2s.jpg" height="300">
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashieldv2s.jpg" height="300" style="border-width: 5px; border-color: grey">
 
 ## Installing the `unabiz-arduino` library
 
@@ -68,7 +68,7 @@ transceiver.sendMessage("313233343536373839616263");
 
 ## Sending a structured message
 
-The `unabiz-arduino` library includes a `Message` class that allows us to send structured messages with up to 3 data fields.  The `Message` class is used like this:
+The `unabiz-arduino` library includes a `Message` class that allows us to send structured messages containing up to 3 data fields.  The `Message` class is used like this:
 
 ```
   Message msg(transceiver);          //  Will contain the structured sensor data.
