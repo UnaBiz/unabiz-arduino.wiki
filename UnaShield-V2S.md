@@ -51,19 +51,19 @@ This transmits an encoded message that looks like `920e5a00b051680194597b00`.  T
 
 ## Decoding a structured message
 
-To decode a structured message at our server, refer to the Node.js / JavaScript function `decodeMessage` here:
+To decode a structured message at the server, refer to the Node.js / JavaScript function `decodeMessage` here:
 
 https://github.com/lupyuen/AWSIOT/blob/master/nodejs/ProcessSIGFOXMessage.js
 
 ## Changes from `UnaShieldV1` interface to `UnaShieldV2S`
 
-Any Arduino program built for UnaShield V1 (Radiocrafts) can run on UnaShield V2S (Wisol) with virtually no changes.  The only change to the interface is for
+An Arduino sketch built for UnaShield V1 (Radiocrafts) can run on UnaShield V2S (Wisol) with virtually no changes.  The only change to the interface is for
 
 ```
 bool Wisol::getTemperature(float &temperature)
 ```
 
-Previously it was `int` now its `float`.  Everything else is the same.  The class `UnaShieldV2S` is an alias to the `Wisol` class.  
+Previously it was `int`, now it's `float`.  The class `UnaShieldV2S` is an alias to the `Wisol` class.  
 
 ## Demo sketches for UnaShield V2S sensors
 
