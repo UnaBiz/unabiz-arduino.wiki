@@ -34,7 +34,7 @@ static const Country country = COUNTRY_SG;  //  Set this to your country to conf
 static UnaShieldV2S transceiver(country, useEmulator, device, echo);
 ```
 
-Change `COUNTRY_SG` to your country code (e.g. AU, NZ). This sets the `transceiver` to use the SIGFOX frequencies for your country.
+Change `COUNTRY_SG` to your country code (e.g. `COUNTRY_AU`, `COUNTRY_NZ`). This sets the `transceiver` object to use the SIGFOX frequencies for your country.
 
 `useEmulator` should always be set to `false`.
 
