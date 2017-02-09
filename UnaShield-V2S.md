@@ -69,6 +69,15 @@ transceiver.sendMessage("313233343536373839616263");  //  Send raw message.
 delay(10000);                                         //  Wait 10 seconds.
 ```
 
+Helper methods are provided in the `transceiver` object to help encode various Arduino types into hexadecimal strings for sending via `sendMessage`:
+
+```arduino
+transceiver.toHex(0x1234)  //  Returns "1234".
+transceiver.toHex(1.23)
+transceiver.toHex("123456789abc", 12)  //  Second argument is the number of characters to encode.
+                                       //  Returns "313233343536373839616263".
+```
+
 ## Sending a structured message
 
 The `unabiz-arduino` library includes a `Message` class that allows us to send structured messages containing up to 3 data fields, packed into a 12-byte SIGFOX message.  The `Message` class is used like this:
