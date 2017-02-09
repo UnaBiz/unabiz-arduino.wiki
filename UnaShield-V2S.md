@@ -2,7 +2,7 @@
 
 This page explains how to send SIGFOX messages with the UnaShield V2S Arduino Shield and read the onboard sensors.
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashieldv2s.jpg" height="300" style="border-width: 5px; border-color: grey">
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashieldv2s.jpg" height="300">
 
 ## Installing the `unabiz-arduino` library
 
