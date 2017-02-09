@@ -23,8 +23,15 @@ Refer to this sample Arduino sketch for sending SIGFOX messages:
 To declare a UnaShield V2S `transceiver` object for sending SIGFOX messages:
 
 ```
-static UnaShieldV2S transceiver(country, useEmulator, device, echo);
+static const String device = "g88pi";       //  Set this to your device name if you're using UnaBiz Emulator.
+static const bool useEmulator = false;      //  Set to true if using UnaBiz Emulator.
+static const bool echo = true;              //  Set to true if the SIGFOX library should display the executed commands.
+static const Country country = COUNTRY_SG;  //  Set this to your country to configure the SIGFOX transmission frequencies.static UnaShieldV2S transceiver(country, useEmulator, device, echo);
 ```
+
+Change `COUNTRY_SG` to your country code (e.g. AU, NZ). This sets the `transceiver` to use the SIGFOX frequencies for your country.
+
+`useEmulator` should always be set to `false`.
 
 The following sections explain how to use the `transceiver.sendMessage` method to send a raw SIGFOX message, and the `Message` class to send a structured message.
 
