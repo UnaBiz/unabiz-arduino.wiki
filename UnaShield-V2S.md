@@ -24,6 +24,10 @@ Refer to this sample Arduino sketch for sending SIGFOX messages:
 
 <span style="font-size: smaller">https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino</span>
 
+The sample sketch may also be found in the Arduino integrated development environment by clicking **File** -> **Examples** -> **unabiz-arduino** or **unabiz-arduino-master**
+
+## Declaring the `transceiver`
+
 To declare a UnaShield V2S `transceiver` object for sending SIGFOX messages:
 
 ```arduino
@@ -39,6 +43,16 @@ Change `COUNTRY_SG` to your country code (e.g. `COUNTRY_AU`, `COUNTRY_NZ`). This
 `useEmulator` should always be set to `false`.
 
 The following sections explain how to use the `transceiver.sendMessage` method to send a raw SIGFOX message, and the `Message` class to send a structured message.
+
+## Initialising the `transceiver`
+
+Initialise the `transceiver` object before sending any messages:
+
+```arduino
+if (!transceiver.begin()) stop(F("Unable to init SIGFOX module, may be missing"));
+```
+
+The message `Unable to init...` is displayed if the `transceiver` could not be initialised, e.g. when the UnaShield is not connected to the Arduino board.  The `F(...)` function stores the message string into flash memory instead of highly-limited static RAM, to support larger Arduino sketches.
 
 ## Sending a raw message
 
