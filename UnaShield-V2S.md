@@ -6,7 +6,9 @@
 
 0. Click **Clone Or Download** then **Download Zip**
 
-0. Unzip the zip file and copy the unzipped folder to the Arduino `libraries` folder.  For Windows this is located at `C:\Program Files (x86)\Arduino\libraries`
+0. Launch the Arduino integrated development environment. Click **Sketch** -> **Include Library** -> **Add .ZIP Library**
+
+0. Select the downloaded zip file.  You should see `unabiz-arduino` or `unabiz-arduino-master` when you click **File** -> **Examples**.
 
 More details on installing Arduino libraries: https://www.arduino.cc/en/Guide/Libraries
 
