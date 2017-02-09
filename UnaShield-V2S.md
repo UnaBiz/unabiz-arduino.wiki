@@ -1,5 +1,15 @@
 ### (Under Construction)
 
+## Installing the `unabiz-arduino` library
+
+0. Browse to https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino
+
+0. Click **Clone Or Download** then **Download Zip**
+
+0. Unzip the zip file and copy the unzipped folder to the Arduino `libraries` folder.  For Windows this is located at `C:\Program Files (x86)\Arduino\libraries`
+
+More details on installing Arduino libraries: https://www.arduino.cc/en/Guide/Libraries
+
 ## Sample sketch for UnaShield V2S
 
 Check this sample Arduino sketch for sending SIGFOX messages:
