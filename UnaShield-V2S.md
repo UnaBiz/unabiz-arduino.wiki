@@ -167,7 +167,7 @@ The following Arduino sketches show how we may access the other sensors on the U
 
   Letter/Digit | Value
   :---: | :---:
-  _End of field name_ | 0
+  _End of field_ | 0
   a | 1
   b | 2
   ... | ...
@@ -186,4 +186,8 @@ The following Arduino sketches show how we may access the other sensors on the U
   `int` | 16-bit integer
   `float` | Multiply value by 10 and encode as 16-bit integer
   `String` | Use **Field Name / String Value Encoding** above
+
+The Arduino code for encoding a structured message may be found here:
+
+https://github.com/UnaBiz/unabiz-arduino/blob/master/Message.cpp
 
