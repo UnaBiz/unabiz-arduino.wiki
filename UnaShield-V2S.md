@@ -1,3 +1,24 @@
+## Format of structured message
+
+Each structured message contains 1 to 3 data fields of 4 bytes each:
+
+**Structured Message:**
+
+Data Field 1 (mandatory) | Data Field 2 (optional) | Data Field 3 (optional)
+:---: | :---: | :---:
+_4 bytes_ | _4 bytes_ | _4 bytes_
+
+Each data field contains 2 bytes for the field name (e.g. `ctr`), followed by 2 bytes for the field value (`int, float` or `String`):
+
+**Data Field:**
+
+Field Name | Field Value
+:---: | :---: | :---:
+_2 bytes_ | _2 bytes_
+
+
+  //  2 bytes name, 2 bytes float * 10, 2 bytes name, 2 bytes float * 10, ...
+
 ### (Under Construction)
 
 This page explains how to send SIGFOX messages with the UnaShield V2S Arduino Shield and read the onboard sensors.
@@ -132,3 +153,4 @@ The following Arduino sketches show how we may access the other sensors on the U
 * **Grove sensor** (Grove Light Sensor):
 
   https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/grove-sensor
+
