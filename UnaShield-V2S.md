@@ -123,7 +123,7 @@ To decode a structured message at the server, refer to the Node.js / JavaScript 
 
 https://github.com/lupyuen/AWSIOT/blob/master/nodejs/ProcessSIGFOXMessage.js
 
-At UnaBiz we use `decodeMessage` to decode the structured messages when displaying them on Slack:
+At UnaBiz we call `decodeMessage` to decode the structured messages when tracing messages via Slack:
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/decode-message-slack.jpg" height="300">
 
