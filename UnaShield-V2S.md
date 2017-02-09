@@ -1,6 +1,6 @@
 ### (Under Construction)
 
-### Demo sketch for UnaShield V2S
+## Demo sketch for UnaShield V2S
 
 Check this Arduino sketch for sending SIGFOX messages:
 
@@ -12,7 +12,7 @@ To declare a UnaShield V2S transceiver for sending SIGFOX messages:
 static UnaShieldV2S transceiver(country, useEmulator, device, echo);
 ```
 
-### Sending a raw message
+## Sending a raw message
 
 To send a raw message of up to 12 bytes:
 
@@ -20,15 +20,19 @@ To send a raw message of up to 12 bytes:
 transceiver.sendMessage("0102030405060708090a0b0c");
 ```
 
-This sends a SIGFOX message containing the bytes `0x01 0x02 0x03 0x04 0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c`
+This sends a SIGFOX message containing the bytes `0x01 0x02 0x03 0x04 0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c`.
 
-### Sending a structured message
+Note that we may not send two messages within 10 seconds due to the SIGFOX rate limit.  Each SIGFOX device may send up to 140 messages within a 24-hour period.
 
-### Decoding a structured message
+## Sending a structured message
 
+## Decoding a structured message
 
+To decode a structured message, refer to the function `decodeMessage` here:
 
-### Changes from `UnaShieldV1` interface to `UnaShieldV2S`
+https://github.com/lupyuen/AWSIOT/blob/master/nodejs/ProcessSIGFOXMessage.js
+
+## Changes from `UnaShieldV1` interface to `UnaShieldV2S`
 
 Any Arduino program built for UnaShield V1 (Radiocrafts) can run on UnaShield V2S (Wisol) with virtually no changes.  
 The only changes to the interface is for
@@ -39,7 +43,7 @@ bool Wisol::getTemperature(float &temperature)
 
 Previously it was `int` now its `float`.  Everything else is the same.  The class `UnaShieldV2S` is an alias to the `Wisol` class.  
 
-### Demo sketches for UnaShield V2S sensors
+## Demo sketches for UnaShield V2S sensors
 
 The following Arduino sketches show how we may access the other sensors on the UnaShield V2S.
 
