@@ -31,6 +31,7 @@ The sample sketch may also be found in the Arduino integrated development enviro
 To declare a UnaShield V2S `transceiver` object for sending SIGFOX messages:
 
 ```arduino
+#include "SIGFOX.h"                         //  Include the unabiz-arduino library.
 static const String device = "g88pi";       //  Set this to your device name if you're using UnaBiz Emulator.
 static const bool useEmulator = false;      //  Set to true if using UnaBiz Emulator.
 static const bool echo = true;              //  Set to true if the SIGFOX library should display the executed commands.
@@ -46,7 +47,7 @@ The following sections explain how to use the `transceiver.sendMessage` method t
 
 ## Initialising the `transceiver`
 
-Initialise the `transceiver` object before sending any messages:
+Initialise the `transceiver` object in the `setup` function before sending any messages:
 
 ```arduino
 if (!transceiver.begin()) stop(F("Unable to init SIGFOX module, may be missing"));
