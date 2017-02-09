@@ -83,13 +83,3 @@ static Wisol transceiver(country, useEmulator, device, echo);
 ```
 
 All other functions are the same, except that `getTemperature` now returns a `float` instead of `int`.
-
-## Got questions or ideas?
-
-Chat with us on the UnaMakers Slack group:
-
-http://bit.ly/unamakers
-
-Or chat with us over coffee at UnaCafe:
-
-http://bit.ly/unacafe 
