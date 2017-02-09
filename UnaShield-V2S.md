@@ -2,7 +2,7 @@
 
 ## Installing the `unabiz-arduino` library
 
-0. Browse to https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino
+0. Browse to https://github.com/UnaBiz/unabiz-arduino
 
 0. Click **Clone Or Download** then **Download Zip**
 
