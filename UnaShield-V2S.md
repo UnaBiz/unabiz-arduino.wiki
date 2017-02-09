@@ -1,5 +1,9 @@
 ### (Under Construction)
 
+This page explains how to send SIGFOX messages with the UnaShield V2S Arduino Shield and read the onboard sensors.
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashieldv2s.jpg" width="500">
+
 ## Installing the `unabiz-arduino` library
 
 To install the `unabiz-arduino` library for sending SIGFOX messages:
@@ -89,6 +93,10 @@ This transmits an encoded message that looks like `920e5a00b051680194597b00`.  T
 To decode a structured message at the server, refer to the Node.js / JavaScript function `decodeMessage` here:
 
 https://github.com/lupyuen/AWSIOT/blob/master/nodejs/ProcessSIGFOXMessage.js
+
+At UnaBiz we use `decodeMessage` to decode the structured messages when displaying them on Slack:
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/decode-message-slack.jpg" height="300">
 
 ## Changes from `UnaShieldV1` interface to `UnaShieldV2S`
 
