@@ -350,4 +350,4 @@ The following commands may help you to find out the biggest chunks of code/data 
 * **[beanplus.ai](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/beanplus.ai):**
   Adobe Illustrator source for SVG graphic of Bean+
 
-[![Analytics](https://ga-beacon.appspot.com/UA-89065364-4/unabiz-arduino/wiki/Bean)](https://github.com/igrigorik/ga-beacon)
+[![Analytics](https://ga-beacon.appspot.com/UA-89065364-4/unabiz-arduino/Bean)](https://github.com/igrigorik/ga-beacon)
