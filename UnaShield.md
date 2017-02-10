@@ -84,4 +84,4 @@ static Wisol transceiver(country, useEmulator, device, echo);
 
 All other functions are the same, except that `getTemperature` now returns a `float` instead of `int`.
 
-[![Analytics](https://ga-beacon.appspot.com/UA-89065364-4/unabiz-arduino/wiki/UnaShield)](https://github.com/igrigorik/ga-beacon)
+[![Analytics](https://ga-beacon.appspot.com/UA-89065364-4/unabiz-arduino/UnaShield)](https://github.com/igrigorik/ga-beacon)
