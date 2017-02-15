@@ -159,6 +159,18 @@ The following Arduino sketches show how we may access the other sensors on the U
 
   https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/grove-sensor
 
+## Getting the SIGFOX Device ID and PAC (Porting Authorization Code)
+
+When the above demo code runs, the Arduino Serial Monitor will show the SIGFOX Device ID and PAC like this:
+
+```
+ - Wisol.getID: returned id=002BEDB4, pac=C53D6575A5DA0000
+ - SIGFOX ID = 002BEDB4
+ - PAC = C53D6575A5DA0000
+```
+
+The Device ID and PAC will be used to activate the UnaShield with the SIGFOX Operator. Note that the PAC is only valid for one use only.  Once a device has been activated with the PAC, the device cannot be activated again on a different SIGFOX Operator with the same PAC.
+
 ## Format of structured message
 
 The structured message format was created such that all 12 bytes in a SIGFOX message could be used to transmit 3 fields efficiently, including a 3-letter field name (e.g. `ctr`).  The field name was included so that any generic IoT platform (e.g. Amazon Web Services IoT) could decode the fields and refer to the fields by name for IoT rules, alerts, dashboards and other types of IoT data processing.
