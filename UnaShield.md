@@ -6,53 +6,238 @@ UnaShield is an Arduino Shield with a SIGFOX transceiver module that is compatib
 
 The UnaBiz team has built an Arduino library for the UnaShield, the source code may be found here: https://github.com/UnaBiz/unabiz-arduino
 
-Here's a sample program / sketch that sends data to the SIGFOX cloud using the Arduino library:
-https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/send-light-level/send-light-level.ino
+### (Under Construction)
 
-We have used the UnaShield and the Arduino library in our own projects, such as our GPS tracker:
-https://github.com/UnaBiz/sigfox-tracker
+This page explains how to send SIGFOX messages with the UnaShield V2S Arduino Shield and read the onboard sensors.
 
-Developers would be able to see their device messages through a real time push message on Slack like below. This means they could view the messages through the Slack mobile app when they are testing devices out in the field. 
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashieldv2s.jpg" height="300">
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/slack-device.png" height="500">
+## Installing the `unabiz-arduino` library
 
-## Installing Arduino IDE
+To install the `unabiz-arduino` library for sending SIGFOX messages:
 
-Download and install the Arduino IDE from
-https://www.arduino.cc/en/Main/Software
+0. Browse to https://github.com/UnaBiz/unabiz-arduino
 
-For Windows, choose "Windows Installer".
+0. Click **Clone Or Download** then **Download Zip**
 
-## Installing UnaBiz-Arduino Library
+0. Launch the Arduino integrated development environment. Click **Sketch** -> **Include Library** -> **Add .ZIP Library**
 
-0. Browse to the **unabiz-arduino** library at https://github.com/UnaBiz/unabiz-arduino
+0. Select the downloaded zip file.  After the installation you should see `unabiz-arduino` or `unabiz-arduino-master` when you click **File** -> **Examples**.
 
-0. Click **"Clone Or Download",** then **Download ZIP.**  The downloaded file should be named `unabiz-arduino-master.zip`.
+More details on installing Arduino libraries: https://www.arduino.cc/en/Guide/Libraries
 
-0. In the Arduino IDE, click **Sketch** --> **Include Library** --> **Add .ZIP Library.** Select `unabiz-arduino-master.zip`
+## Sample sketch for UnaShield V2S
 
-## Running a sample Arduino sketch / program
+Refer to this sample Arduino sketch for sending SIGFOX messages:
 
-This demo Arduino sketch sends the temperature and voltage of the SIGFOX module to the SIGFOX cloud.
+<span style="font-size: smaller">https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino</span>
 
-0. Click **File** --> **Examples** --> **unabiz-arduino-master** --> **DemoTest**
+The sample sketch may also be found in the Arduino integrated development environment by clicking **File** -> **Examples** -> **unabiz-arduino** or **unabiz-arduino-master**
 
-0. Click **Sketch** --> **Upload**
+## Declaring the `transceiver`
 
-0. Click **Tools** --> **Serial Monitor** to see the program output
+To declare a UnaShield V2S `transceiver` object for sending SIGFOX messages:
 
-## Sending sensor data to SIGFOX cloud
+```arduino
+#include "SIGFOX.h"                         //  Include the unabiz-arduino library.
+static const String device = "g88pi";       //  Set this to your device name if you're using UnaBiz Emulator.
+static const bool useEmulator = false;      //  Set to true if using UnaBiz Emulator.
+static const bool echo = true;              //  Set to true if the SIGFOX library should display the executed commands.
+static const Country country = COUNTRY_SG;  //  Set this to your country to configure the SIGFOX transmission frequencies.
+static UnaShieldV2S transceiver(country, useEmulator, device, echo);
+```
 
-This Arduino sketch reads data values from a temperature/humidity sensor and sends them to the SIGFOX cloud.
-The sketch assume that you are using the Grove DHT Sensor Pro.
+Change `COUNTRY_SG` to your country code (e.g. `COUNTRY_AU`, `COUNTRY_NZ`). This sets the `transceiver` object to use the SIGFOX frequencies for your country.
 
-0. Click **File** --> **Examples** --> **unabiz-arduino-master** --> **send-temperature**
+`useEmulator` should always be set to `false`.
 
-0. Click **Sketch** --> **Upload**
+The following sections explain how to use the `transceiver.sendMessage` method to send a raw SIGFOX message, and the `Message` class to send a structured message.
 
-0. Click **Tools** --> **Serial Monitor** to see the program output
+## Initialising the `transceiver`
 
-## LightBlue Bean+ now supported
+Initialise the `transceiver` object in the `setup` function before sending any messages:
+
+```arduino
+if (!transceiver.begin()) stop(F("Unable to init SIGFOX module, may be missing"));
+```
+
+The message `Unable to init...` is displayed if the `transceiver` could not be initialised, e.g. when the UnaShield is not connected to the Arduino board.  The `F(...)` function stores the message string into flash memory instead of highly-limited static RAM, to support larger Arduino sketches.
+
+## Sending a raw message
+
+To send a raw message of up to 12 bytes:
+
+```arduino
+transceiver.sendMessage("0102030405060708090a0b0c");  //  Send raw message.
+delay(10000);                                         //  Wait 10 seconds.
+```
+
+This sends a SIGFOX message containing the bytes `0x01 0x02 0x03 0x04 0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c`.
+
+Note that we may not send two messages within 10 seconds due to the SIGFOX rate limit.  Each SIGFOX device may send up to 140 messages within a 24-hour period.
+
+## Sending a text message
+
+To send a message containing a text string of up to 12 ASCII characters:
+
+```arduino
+transceiver.sendString("123456789abc");  //  Send text message.
+delay(10000);                            //  Wait 10 seconds.
+```
+
+This sends a SIGFOX message containing the bytes `0x31 0x32 0x33 0x34 0x35 0x36 0x37 0x38 0x39 0x61 0x62 0x63`. This is equivalent to calling:
+
+```arduino
+transceiver.sendMessage("313233343536373839616263");  //  Send raw message.
+delay(10000);                                         //  Wait 10 seconds.
+```
+
+Helper methods are provided in the `transceiver` object to help encode various Arduino types into hexadecimal strings for sending via `sendMessage`:
+
+```arduino
+transceiver.toHex(0x1234)  //  Returns "1234".
+transceiver.toHex(1.23)
+transceiver.toHex("123456789abc", 12)  //  Second argument is the number of characters to encode.
+                                       //  Returns "313233343536373839616263".
+```
+
+## Sending a structured message
+
+The `unabiz-arduino` library includes a `Message` class that allows us to send structured messages containing up to 3 data fields, packed into a 12-byte SIGFOX message.  The `Message` class is used like this:
+
+```arduino
+  Message msg(transceiver);          //  Will contain the structured sensor data.
+  msg.addField("ctr", counter);      //  4 bytes for the counter.
+  msg.addField("tmp", temperature);  //  4 bytes for the temperature.
+  msg.addField("vlt", voltage);      //  4 bytes for the voltage.
+                                     //  Total 12 bytes out of 12 bytes used.
+  if (msg.send()) {                  //  Send the message.
+    successCount++;                  //  If successful, count the message sent successfully.
+  }
+  delay(10000);                      //  Wait 10 seconds.
+```
+
+Each `addField(name, value)` method adds a data field to the message:
+
+* `name`: Name of data field, up to 3 lowercase letters or digits allowed
+
+* `value`: Value of data field of type `int`, `float` or `String` (up to 3 characters)
+
+This transmits an encoded message that looks like `920e5a00b051680194597b00`.  The 12-byte encoded message contains the field names `ctr, tmp, vlt` as well as the field values.
+
+## Decoding a structured message
+
+To decode a structured message at the server, refer to the Node.js / JavaScript function `decodeMessage` here:
+
+https://github.com/lupyuen/AWSIOT/blob/master/nodejs/ProcessSIGFOXMessage.js
+
+At UnaBiz we call `decodeMessage` to decode the structured messages when tracing messages via Slack:
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/decode-message-slack.jpg" height="300">
+
+The Structured Message Format is described below.
+
+## Changes from `UnaShieldV1` interface to `UnaShieldV2S`
+
+An Arduino sketch built for UnaShield V1 (Radiocrafts) can run on UnaShield V2S (Wisol) with virtually no changes.  The only change to the interface is for
+
+```arduino
+bool Wisol::getTemperature(float &temperature)
+```
+
+Previously it was `int`, now it's `float`.  The class `UnaShieldV2S` is an alias to the `Wisol` class.  
+
+## Demo sketches for UnaShield V2S sensors
+
+The following Arduino sketches show how we may access the other sensors on the UnaShield V2S:
+
+* **Temperature, humidity, barometric pressure sensors:**
+
+  https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/temperature-sensor
+
+* **Accelerometer sensor:**
+
+  https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/accelerometer-sensor
+
+* **Button sensor:**
+
+  https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/button-sensor
+
+* **Grove sensor** (Grove Light Sensor):
+
+  https://github.com/UnaBiz/unabiz-arduino/tree/master/examples/grove-sensor
+
+## Getting the SIGFOX Device ID and PAC (Porting Authorization Code)
+
+When the above demo code runs, the Arduino Serial Monitor will show the SIGFOX Device ID and PAC like this:
+
+```
+ - Wisol.getID: returned id=002BEDB4, pac=C53D6575A5DA0000
+ - SIGFOX ID = 002BEDB4
+ - PAC = C53D6575A5DA0000
+```
+
+The Device ID and PAC will be used to activate the UnaShield with the SIGFOX Operator. Note that the PAC is only valid for one use only.  Once a device has been activated with the PAC, the device cannot be activated again on a different SIGFOX Operator with the same PAC.
+
+## Format of structured message
+
+The structured message format was created such that all 12 bytes in a SIGFOX message could be used to transmit 3 fields efficiently, including a 3-letter field name (e.g. `ctr`).  The field name was included so that any generic IoT platform (e.g. Amazon Web Services IoT) could decode the fields and refer to the fields by name for IoT rules, alerts, dashboards and other types of IoT data processing.
+
+* Each structured message contains 1 to 3 data fields of 4 bytes each:
+
+  **Structured Message: (12 bytes)**
+
+  Data Field 1 (mandatory) | Data Field 2 (optional) | Data Field 3 (optional)
+  :---: | :---: | :---:
+  _4 bytes_ | _4 bytes_ | _4 bytes_
+
+* Each data field contains 2 bytes for the field name (e.g. `ctr`), followed by 2 bytes for the field value (`int, float` or `String`):
+
+  **Data Field: (4 bytes)**
+
+  Field Name | Field Value
+  :---: | :---: | :---:
+  _2 bytes_ | _2 bytes_
+
+* Field name consists of 1 to 3 lowercase letters or digits, packed as 5 bits each.
+
+  **Field Name / String Value Encoding: (2 bytes)**
+
+  First Letter/Digit | Second Letter/Digit | Third Letter/Digit | Unused
+  :---: | :---: | :---: | :---:
+  _5 bits_ | _5 bits_  | _5 bits_  | _1 bit_
+
+* A letter/digit is mapped to 5 bits as follows:
+
+  **Letter/Digit Encoding: (5 bits)**
+
+  Letter/Digit | Value
+  :---: | :---:
+  _End of field_ | 0
+  a | 1
+  b | 2
+  ... | ...
+  z | 26
+  0 | 27
+  1 | 28
+  ... | ...
+  9 | 36
+
+* Field value is encoded into 2 bytes as follows:
+
+  **Field Value: (2 bytes)**
+
+  Field Type | Encoding
+  :---: | :---
+  `int` | Multiply value by 10 and encode as 16-bit integer
+  `float` | Multiply value by 10 and encode as 16-bit integer
+  `String` | Use **Field Name / String Value Encoding** above
+
+The Arduino code for encoding a structured message may be found here:
+
+https://github.com/UnaBiz/unabiz-arduino/blob/master/Message.cpp
+
+## Support for LightBlue Bean+
 
 <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unatumbler.jpg" width="600">
 
@@ -73,15 +258,5 @@ The **[LightBlue Bean+ by Punch Through](https://punchthrough.com/bean)** is a t
 By adding the UnaShield to the Bean+, you create a self-powered sensing device that can send sensor data to the SIGFOX cloud for ***many days on a single charge!***
 
 Check out https://github.com/UnaBiz/unabiz-arduino/wiki/Bean
-
-## Wisol SIGFOX module is now supported
-
-To use the Wisol module, just declare the transceiver as follows:
-
-```
-static Wisol transceiver(country, useEmulator, device, echo);
-```
-
-All other functions are the same, except that `getTemperature` now returns a `float` instead of `int`.
 
 [![Analytics](https://ga-beacon.appspot.com/UA-89065364-4/unabiz-arduino/UnaShield)](https://github.com/igrigorik/ga-beacon)
