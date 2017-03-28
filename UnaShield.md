@@ -28,7 +28,7 @@ To install the `unabiz-arduino` library for sending SIGFOX messages:
 
 More details on installing Arduino libraries: https://www.arduino.cc/en/Guide/Libraries
 
-## Sample sketch for UnaShield V2S
+## Sample sketch for UnaShield
 
 Refer to this sample Arduino sketch for sending SIGFOX messages:
 
@@ -38,7 +38,7 @@ The sample sketch may also be found in the Arduino integrated development enviro
 
 ## Declaring the `transceiver`
 
-To declare a UnaShield V2S `transceiver` object for sending SIGFOX messages:
+To declare a `transceiver` object for sending SIGFOX messages:
 
 ```arduino
 #include "SIGFOX.h"                         //  Include the unabiz-arduino library.
@@ -48,6 +48,7 @@ static const bool echo = true;              //  Set to true if the SIGFOX librar
 static const Country country = COUNTRY_SG;  //  Set this to your country to configure the SIGFOX transmission frequencies.
 static UnaShieldV2S transceiver(country, useEmulator, device, echo);
 ```
+If you're using UnaShield V1, change `UnaShieldV2S` to `UnaShieldV1`.
 
 Change `COUNTRY_SG` to your country code (e.g. `COUNTRY_AU`, `COUNTRY_NZ`). This sets the `transceiver` object to use the SIGFOX frequencies for your country.
 
@@ -181,6 +182,34 @@ When the above demo code runs, the Arduino Serial Monitor will show the SIGFOX D
 
 The Device ID and PAC will be used to activate the UnaShield with the SIGFOX Operator. Note that the PAC is only valid for one use only.  Once a device has been activated with the PAC, the device cannot be activated again on a different SIGFOX Operator with the same PAC.
 
+## Support for LightBlue Bean+
+
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unatumbler.jpg" width="600">
+
+The **[LightBlue Bean+ by Punch Through](https://punchthrough.com/bean)** is a tiny Arduino-compatible board with built-in:
+
+0. **Lithium battery (600mAh)**
+
+0. **Accelerometer**
+
+0. **Temperature sensor**
+
+0. **Two ports for Grove sensors**
+
+0. **RGB LED**
+
+0. And **Bluetooth 4.0,** supporting **iBeacon and Arduino flashing / log access over Bluetooth!**
+
+By adding the UnaShield to the Bean+, you create a self-powered sensing device that can send sensor data to the SIGFOX cloud for ***many days on a single charge!***
+
+Check out https://github.com/UnaBiz/unabiz-arduino/wiki/Bean
+
+## Support for Raspberry Pi and other devices
+
+This article explains the pins on the UnaShield that should be connected for proper operation.  When the send/receive, power and ground pins are connected to the Raspberry Pi or other devices, you should be able to send commands to the Wisol or Radiocrafts module via the Serial / UART interface.
+
+https://github.com/UnaBiz/unabiz-arduino/wiki/Bean
+
 ## Format of structured message
 
 The structured message format was created such that all 12 bytes in a SIGFOX message could be used to transmit 3 fields efficiently, including a 3-letter field name (e.g. `ctr`).  The field name was included so that any generic IoT platform (e.g. Amazon Web Services IoT) could decode the fields and refer to the fields by name for IoT rules, alerts, dashboards and other types of IoT data processing.
@@ -238,27 +267,5 @@ The structured message format was created such that all 12 bytes in a SIGFOX mes
 The Arduino code for encoding a structured message may be found here:
 
 https://github.com/UnaBiz/unabiz-arduino/blob/master/Message.cpp
-
-## Support for LightBlue Bean+
-
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unatumbler.jpg" width="600">
-
-The **[LightBlue Bean+ by Punch Through](https://punchthrough.com/bean)** is a tiny Arduino-compatible board with built-in:
-
-0. **Lithium battery (600mAh)**
-
-0. **Accelerometer**
-
-0. **Temperature sensor**
-
-0. **Two ports for Grove sensors**
-
-0. **RGB LED**
-
-0. And **Bluetooth 4.0,** supporting **iBeacon and Arduino flashing / log access over Bluetooth!**
-
-By adding the UnaShield to the Bean+, you create a self-powered sensing device that can send sensor data to the SIGFOX cloud for ***many days on a single charge!***
-
-Check out https://github.com/UnaBiz/unabiz-arduino/wiki/Bean
 
 [![Analytics](https://ga-beacon.appspot.com/UA-89065364-4/unabiz-arduino/UnaShield)](https://github.com/igrigorik/ga-beacon)
