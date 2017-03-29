@@ -32,6 +32,10 @@ More details on installing Arduino libraries: https://www.arduino.cc/en/Guide/Li
 
 Refer to this sample Arduino sketch for sending SIGFOX messages:
 
+For UnaShield V1:
+<span style="font-size: smaller">https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV1/DemoTestUnaShieldV1.ino</span>
+
+For UnaShieldV2S:
 <span style="font-size: smaller">https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino</span>
 
 The sample sketch may also be found in the Arduino integrated development environment by clicking **File** -> **Examples** -> **unabiz-arduino** or **unabiz-arduino-master**
