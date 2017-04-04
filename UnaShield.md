@@ -144,6 +144,14 @@ At UnaBiz we call `decodeMessage` to decode the structured messages when tracing
 
 The Structured Message Format is described below.
 
+## Processing messages sent by the UnaShield
+
+To process the messages sent by the UnaShield, we need to provide a server with a public address.  The Sigfox cloud will send a HTTP POST request to our server whenever Sigfox receives a message from the UnaShield.  The URL for the HTTP POST request is configured through the *Device Type* page in the Sigfox backend.
+
+For more details please refer to this page in the Sigfox backend:
+
+https://backend.sigfox.com/apidocs/callback
+
 ## Changes from `UnaShieldV1` interface to `UnaShieldV2S`
 
 An Arduino sketch built for UnaShield V1 (Radiocrafts) can run on UnaShield V2S (Wisol) with virtually no changes.  The only change to the interface is for
