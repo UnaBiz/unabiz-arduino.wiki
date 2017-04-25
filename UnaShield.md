@@ -102,10 +102,13 @@ delay(10000);                                         //  Wait 10 seconds.
 Helper methods are provided in the `transceiver` object to help encode various Arduino types into hexadecimal strings for sending via `sendMessage`:
 
 ```arduino
-transceiver.toHex(0x1234)  //  Returns "1234".
-transceiver.toHex(1.23)
-transceiver.toHex("123456789abc", 12)  //  Second argument is the number of characters to encode.
+String encode1 = transceiver.toHex(0x1234);  //  Returns "1234".
+String encode2 = transceiver.toHex(1.23);
+transceiver.sendMessage(encode1 + encode2);  //  Send the above integer and float.
+
+String encode3 = transceiver.toHex("123456789abc", 12)  //  Second argument is the number of characters to encode.
                                        //  Returns "313233343536373839616263".
+transceiver.sendMessage(encode3);  //  Send the above text string.
 ```
 
 ## Sending a structured message
