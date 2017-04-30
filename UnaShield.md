@@ -104,11 +104,11 @@ Helper methods are provided in the `transceiver` object to help encode various A
 ```arduino
 String encode1 = transceiver.toHex(0x1234);  //  Returns "3412" (least significant byte first).
 String encode2 = transceiver.toHex(1.23);    //  Returns "a4709d3f".
-transceiver.sendMessage(encode1 + encode2);  //  Send the above integer and float.
+transceiver.sendMessage(encode1 + encode2);  //  Send the 6-byte message "3412a4709d3f".
 
-String encode3 = transceiver.toHex("123456789abc", 12)  //  Second argument is the number of characters to encode.
-                                       //  Returns "313233343536373839616263".
-transceiver.sendMessage(encode3);  //  Send the above text string.
+//  Second argument is the number of characters to encode.
+String encode3 = transceiver.toHex("123456789abc", 12)  //  Returns "313233343536373839616263".
+transceiver.sendMessage(encode3);  //  Send the 12-byte message "313233343536373839616263".
 ```
 
 ## Sending a structured message
