@@ -153,7 +153,11 @@ To process the messages sent by the UnaShield, we need to provide a server with 
 
 For more details please refer to this page in the Sigfox backend:
 
-https://backend.sigfox.com/apidocs/callback
+    https://backend.sigfox.com/apidocs/callback
+
+UnaBiz has provided an open source server for processing Sigfox messages in Google Cloud:
+
+    https://www.npmjs.com/package/sigfox-gcloud
 
 ## Changes from `UnaShieldV1` interface to `UnaShieldV2S`
 
