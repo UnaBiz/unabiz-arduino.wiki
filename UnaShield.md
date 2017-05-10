@@ -172,15 +172,13 @@ The Structured Message Format is described below.
 
 ## Processing messages sent by the UnaShield
 
-To process the messages sent by the UnaShield, we need to provide a server with a public address.  The Sigfox cloud will send a HTTP POST request to our server whenever Sigfox receives a message from the UnaShield.  The URL for the HTTP POST request is configured through the *Device Type* page in the Sigfox backend.
-
-For more details please refer to this page in the Sigfox backend:
-
-https://backend.sigfox.com/apidocs/callback
-
-UnaBiz has provided an open source server for processing Sigfox messages in Google Cloud:
+To process the messages sent by the UnaShield, we need to provide a server with a public address.  The Sigfox cloud will send a HTTP POST request to our server whenever Sigfox receives a message from the UnaShield.  UnaBiz has provided an open-source server application for processing Sigfox messages in Google Cloud:
 
 https://www.npmjs.com/package/sigfox-gcloud
+
+To use your own server, follow the instructions above to configure the Sigfox callback URL for your device type.  Enter your callback URL instead of the one shown in the instructions.  For more details please refer to this page in the Sigfox backend:
+
+https://backend.sigfox.com/apidocs/callback
 
 ## Changes from `UnaShieldV1` interface to `UnaShieldV2S`
 
