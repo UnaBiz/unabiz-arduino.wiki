@@ -9,9 +9,11 @@ UnaShield is an Arduino Shield with a SIGFOX transceiver module that is compatib
 * **Zone 3 (RCZ3):** Japan
 * **Zone 4 (RCZ4):** Australia, Hong Kong, Singapore, New Zealand, South America, Taiwan
 
-There are 2 versions of the UnaShield
-* UnaShield V2S: Based on Sigfox module by Wisol.  Includes onboard sensors for temperature, humidity, air pressure, accelerometer and two Grove ports.
-* UnaShield V1: Based on Sigfox module by Radiocrafts.
+There are 2 versions of the UnaShield:
+
+* **UnaShield V2S:** Based on Sigfox module by Wisol.  Includes onboard sensors for temperature, humidity, air pressure, accelerometer and two Grove ports.
+
+* **UnaShield V1:** Based on Sigfox module by Radiocrafts.
 
 The UnaBiz team has built an Arduino library for the UnaShield, the source code may be found here: https://github.com/UnaBiz/unabiz-arduino
 
@@ -19,7 +21,7 @@ This page explains how to use the Arduino library to send SIGFOX messages with t
 
 ## Getting the UnaShield
 
-To order the UnaShield, please contact UnaBiz:
+To order the UnaShield, please contact [UnaBiz](http://www.unabiz.com):
 
 **Singapore**
 
