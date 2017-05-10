@@ -1,6 +1,7 @@
 ## About UnaShield
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.jpg" width="500">
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashieldv2s-full.jpg" width="500"><br>
+*UnaShield V2S*
 
 UnaShield is an Arduino Shield with a SIGFOX transceiver module that is compatible with Arduino Uno and other Arduino-based boards. It uses the Wisol or Radiocrafts module certified for all Sigfox Zones:
 
@@ -23,19 +24,18 @@ This page explains how to use the Arduino library to send SIGFOX messages with t
 
 To order the UnaShield, please contact [UnaBiz](http://www.unabiz.com):
 
-**Singapore**
-
+**Singapore**<br>
 Ms Kimberley Thong<br>
 Business Development Manager<br>
 kimberley.thong@unabiz.com
 
-**Taiwan and Rest of the World**
-
+**Taiwan and Rest of the World**<br>
 Mr Nicolas Baele<br>
 Global Account Manager<br>
 nicolas.baele@unabiz.com
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashieldv2s.jpg" height="300">
+ <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.jpg" width="500"><br>*UnaShield V1*
+
 
 ## Installing the `unabiz-arduino` library
 
