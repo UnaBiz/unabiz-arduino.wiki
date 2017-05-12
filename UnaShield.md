@@ -36,18 +36,32 @@ nicolas.baele@unabiz.com
 
  <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.jpg" width="500"><br>*UnaShield V1*
 
+## Activating the UnaShield
+
+To activate UnaShield and get access to Sigfox backend:
+
+1. Go to https://backend.sigfox.com/activate/Unabiz and select your country, “Singapore”
+
+1. Scan the QR code on your UnaShield to retrieve the Sigfox Device ID and PAC (Porting Authorization Code)
+
+1. Enter the Sigfox Device ID and PAC into the activation screen
+
+1. Enter your personal particulars to register for a Sigfox Backend account
+
+1. Once registered and activated, you may login to http://backend.sigfox.com to see
+the UnaShield messages received by Sigfox, also to configure UnaShield settings like the callback URL.
 
 ## Installing the `unabiz-arduino` library
 
 To install the `unabiz-arduino` library for sending SIGFOX messages:
 
-0. Browse to https://github.com/UnaBiz/unabiz-arduino
+1. Browse to https://github.com/UnaBiz/unabiz-arduino
 
-0. Click **Clone Or Download** then **Download Zip**
+1. Click **Clone Or Download** then **Download Zip**
 
-0. Launch the Arduino integrated development environment. Click **Sketch** -> **Include Library** -> **Add .ZIP Library**
+1. Launch the Arduino integrated development environment. Click **Sketch** -> **Include Library** -> **Add .ZIP Library**
 
-0. Select the downloaded zip file.  After the installation you should see `unabiz-arduino` or `unabiz-arduino-master` when you click **File** -> **Examples**.
+1. Select the downloaded zip file.  After the installation you should see `unabiz-arduino` or `unabiz-arduino-master` when you click **File** -> **Examples**.
 
 More details on installing Arduino libraries: https://www.arduino.cc/en/Guide/Libraries
 
