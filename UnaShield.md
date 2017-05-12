@@ -12,9 +12,11 @@ UnaShield is an Arduino Shield with a SIGFOX transceiver module that is compatib
 
 There are 2 versions of the UnaShield:
 
-* **UnaShield V2S:** Based on Sigfox module by Wisol.  Includes onboard sensors for temperature, humidity, air pressure, accelerometer and two Grove ports.
+* **UnaShield V2S:** Based on Sigfox module by Wisol.  Includes onboard sensors for temperature, humidity, air pressure, accelerometer and two ports for connecting Grove sensors.<br>
+  **[UnaShield V2S Specifications](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/About%20the%20UnaShield_V2S_20170205.pdf)**
 
-* **UnaShield V1:** Based on Sigfox module by Radiocrafts.
+* **UnaShield V1:** Based on Sigfox module by Radiocrafts.<br>
+  **[UnaShield V1 Specifications](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/About%20the%20UnaShield_V1A_20161222.pdf)**
 
 The UnaBiz team has built an Arduino library for the UnaShield, the source code may be found here: https://github.com/UnaBiz/unabiz-arduino
 
@@ -79,11 +81,13 @@ To install the `unabiz-arduino` library for sending SIGFOX messages:
 
 1. Browse to https://github.com/UnaBiz/unabiz-arduino
 
-1. Click **Clone Or Download** then **Download Zip**
+1. Click **Clone Or Download** then **Download ZIP**
 
-1. Launch the Arduino integrated development environment. Click **Sketch** -> **Include Library** -> **Add .ZIP Library**
+   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/github-download.png" width="500">
 
-1. Select the downloaded zip file.  After the installation you should see `unabiz-arduino` or `unabiz-arduino-master` when you click **File** -> **Examples**.
+1. Launch the Arduino integrated development environment. Click **Sketch** → **Include Library** → **Add .ZIP Library**
+
+1. Select the downloaded zip file.  After the installation you should see `unabiz-arduino` or `unabiz-arduino-master` when you click **File** → **Examples**.
 
 More details on installing Arduino libraries: https://www.arduino.cc/en/Guide/Libraries
 
@@ -97,7 +101,7 @@ For UnaShield V1:
 For UnaShieldV2S:
 <span style="font-size: smaller">https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino</span>
 
-The sample sketch may also be found in the Arduino integrated development environment by clicking **File** -> **Examples** -> **unabiz-arduino** or **unabiz-arduino-master**
+The sample sketch may also be found in the Arduino integrated development environment by clicking **File** → **Examples** → **unabiz-arduino** or **unabiz-arduino-master**
 
 ## Declaring the `transceiver`
 
