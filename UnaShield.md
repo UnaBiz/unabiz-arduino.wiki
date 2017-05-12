@@ -1,6 +1,9 @@
 ## About UnaShield
 
-<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashieldv2s-full.jpg" width="500"><br>
+<kbd>
+<img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashieldv2s-full.jpg" width="500" border="5">
+</kbd><br>
+
 *UnaShield V2S*
 
 UnaShield is an Arduino Shield with a SIGFOX transceiver module that is compatible with Arduino Uno and other Arduino-based boards. It uses the Wisol or Radiocrafts module certified for all Sigfox Zones:
@@ -36,7 +39,9 @@ Mr Nicolas Baele<br>
 Global Account Manager<br>
 nicolas.baele@unabiz.com
 
- <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.jpg" width="500"><br>*UnaShield V1*
+<kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.jpg" width="500"></kbd><br>
+
+*UnaShield V1*
 
 ## Activating the UnaShield
 
@@ -44,32 +49,32 @@ To activate UnaShield and get access to Sigfox Backend:
 
 1. Go to https://backend.sigfox.com/activate/Unabiz and select your country
 
-   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-activate1.png" width="500">
+   <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-activate1.png" width="500"></kbd>
 
    ***
 
 1. Using a mobile phone, scan the **QR code** on your UnaShield to retrieve the **Sigfox Device ID** and **PAC (Porting Authorization Code)**
 
-   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield-qrcode.png" height="500">
+   <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield-qrcode.png" height="500"></kbd>
 
    ***
 
 1. Enter the **Sigfox Device ID and PAC** into the activation screen
 
-   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-activate2.png" width="500">
+   <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-activate2.png" width="500"></kbd>
 
    ***
 
 1. Enter your **personal particulars** to register for a Sigfox Backend account
 
-   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-activate3.png" height="500">
+   <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-activate3.png" height="500"></kbd>
 
    ***
 
 1. Once registered and activated, you may login to http://backend.sigfox.com to see
 the **UnaShield messages** received by Sigfox, also to configure **UnaShield settings** like the callback URL.
 
-   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-messages.png" width="500">
+   <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-messages.png" width="500"></kbd>
 
    ***
 
@@ -83,7 +88,7 @@ To install the `unabiz-arduino` library for sending SIGFOX messages:
 
 1. Click **Clone Or Download** then **Download ZIP**
 
-   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/github-download.png" width="500">
+   <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/github-download.png" width="500"></kbd>
 
 1. Launch the Arduino integrated development environment. Click **Sketch** → **Include Library** → **Add .ZIP Library**
 
@@ -95,10 +100,10 @@ More details on installing Arduino libraries: https://www.arduino.cc/en/Guide/Li
 
 Refer to this sample Arduino sketch for sending SIGFOX messages:
 
-For UnaShield V1:
+**For UnaShield V1:**
 <span style="font-size: smaller">https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV1/DemoTestUnaShieldV1.ino</span>
 
-For UnaShieldV2S:
+**For UnaShieldV2S:**
 <span style="font-size: smaller">https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino</span>
 
 The sample sketch may also be found in the Arduino integrated development environment by clicking **File** → **Examples** → **unabiz-arduino** or **unabiz-arduino-master**
@@ -210,9 +215,17 @@ At UnaBiz we call `decodeMessage` to decode the structured messages when tracing
 
 The Structured Message Format is described below.
 
+## Checking messages sent by the UnaShield
+
+The **Sigfox Backend Portal** enables us to view the messages received by Sigfox from the UnaShield.
+
+Log on to the Sigfox Backend Portal at **http://backend.sigfox.com/**
+
+<kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-messages.png" width="500"></kbd>
+
 ## Processing messages sent by the UnaShield
 
-To process the messages sent by the UnaShield, we need to provide a server with a public address.  The Sigfox cloud will send a HTTP POST request to our server whenever Sigfox receives a message from the UnaShield.  UnaBiz has provided an open-source server application for processing Sigfox messages in Google Cloud:
+To process the messages sent by the UnaShield, we need to provide a server with a public address.  The Sigfox cloud will send a **HTTP POST request** to our server whenever Sigfox receives a message from the UnaShield.  UnaBiz has provided an **open-source server application** for processing Sigfox messages in Google Cloud:
 
 https://www.npmjs.com/package/sigfox-gcloud
 
