@@ -38,22 +38,44 @@ nicolas.baele@unabiz.com
 
 ## Activating the UnaShield
 
-To activate UnaShield and get access to Sigfox backend:
+To activate UnaShield and get access to Sigfox Backend:
 
-1. Go to https://backend.sigfox.com/activate/Unabiz and select your country, “Singapore”
+1. Go to https://backend.sigfox.com/activate/Unabiz and select your country
 
-1. Scan the QR code on your UnaShield to retrieve the Sigfox Device ID and PAC (Porting Authorization Code)
+   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-activate1.png" width="500">
 
-1. Enter the Sigfox Device ID and PAC into the activation screen
+   ***
 
-1. Enter your personal particulars to register for a Sigfox Backend account
+1. Using a mobile phone, scan the **QR code** on your UnaShield to retrieve the **Sigfox Device ID** and **PAC (Porting Authorization Code)**
+
+   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield-qrcode.png" height="500">
+
+   ***
+
+1. Enter the **Sigfox Device ID and PAC** into the activation screen
+
+   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-activate2.png" width="500">
+
+   ***
+
+1. Enter your **personal particulars** to register for a Sigfox Backend account
+
+   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-activate3.png" height="500">
+
+   ***
 
 1. Once registered and activated, you may login to http://backend.sigfox.com to see
-the UnaShield messages received by Sigfox, also to configure UnaShield settings like the callback URL.
+the **UnaShield messages** received by Sigfox, also to configure **UnaShield settings** like the callback URL.
+
+   <img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-messages.png" width="500">
+
+   ***
 
 ## Installing the `unabiz-arduino` library
 
 To install the `unabiz-arduino` library for sending SIGFOX messages:
+
+1. Install the latest Arduino Integrated Development Environment (IDE) from https://www.arduino.cc/en/Main/Software
 
 1. Browse to https://github.com/UnaBiz/unabiz-arduino
 
