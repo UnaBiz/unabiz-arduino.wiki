@@ -291,9 +291,9 @@ The **[LightBlue Bean+ by Punch Through](https://punchthrough.com/bean)** is a t
 
 0. **RGB LED**
 
-0. And **Bluetooth 4.0,** supporting **iBeacon and Arduino flashing / log access over Bluetooth!**
+0. And **Bluetooth 4.0,** supporting **iBeacon and Arduino flashing / log access over Bluetooth**
 
-By adding the UnaShield to the Bean+, you create a self-powered sensing device that can send sensor data to the SIGFOX cloud for ***many days on a single charge!***
+By adding the UnaShield to the Bean+, you create a self-powered sensing device that can send sensor data to the SIGFOX cloud for ***many days on a single charge***
 
 Check out https://github.com/UnaBiz/unabiz-arduino/wiki/Bean
 
@@ -302,6 +302,10 @@ Check out https://github.com/UnaBiz/unabiz-arduino/wiki/Bean
 This article explains the pins on the UnaShield that should be connected for proper operation.  When the send/receive, power and ground pins are connected to the Raspberry Pi or other devices, you should be able to send commands to the Wisol or Radiocrafts module via the Serial / UART interface.
 
 https://github.com/UnaBiz/unabiz-arduino/wiki/Bean
+
+Also check these articles for compatibility information:
+
+- [Arduino Mega / Leonardo / Micro](https://github.com/UnaBiz/unabiz-arduino/wiki/Compatibility:-Arduino-Mega,-Leonardo,-Micro)
 
 ## Format of structured message
 
