@@ -39,6 +39,8 @@ Mr Nicolas Baele<br>
 Global Account Manager<br>
 nicolas.baele@unabiz.com
 
+The UnaShield is covered by a 3-month warranty, one-for-one exchange. Proof of purchase must be produced upon exchange.
+
 <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/unashield.jpg" width="500"></kbd><br>
 
 *UnaShield V1*
