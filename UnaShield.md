@@ -367,4 +367,6 @@ The Arduino code for encoding a structured message may be found here:
 
 https://github.com/UnaBiz/unabiz-arduino/blob/master/Message.cpp
 
+<!--
 [![Analytics](https://ga-beacon.appspot.com/UA-89065364-4/unabiz-arduino/UnaShield)](https://github.com/igrigorik/ga-beacon)
+-->
