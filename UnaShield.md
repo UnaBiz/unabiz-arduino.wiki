@@ -16,7 +16,8 @@ UnaShield is an Arduino Shield with a SIGFOX transceiver module that is compatib
 There are 2 versions of the UnaShield:
 
 * **UnaShield V2S:** Based on Sigfox module by Wisol.  Includes onboard sensors for temperature, humidity, air pressure, accelerometer and two ports for connecting Grove sensors.<br>
-  **[UnaShield V2S Specifications](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/About%20the%20UnaShield_V2S_20170205.pdf)**
+  **[UnaShield V2S Specifications](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/About%20the%20UnaShield_V2S_20170205.pdf)**<br>
+  **[Usable pins for UnaShield V2S](https://github.com/UnaBiz/unabiz-arduino/wiki/Usable-pins-for-UnaShield-V2S)**<br>
 
 * **UnaShield V1:** Based on Sigfox module by Radiocrafts.<br>
   **[UnaShield V1 Specifications](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/About%20the%20UnaShield_V1A_20161222.pdf)**
