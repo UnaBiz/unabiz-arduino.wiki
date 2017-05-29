@@ -2,6 +2,8 @@
 
 The following pins on the UnaShield V2S are reserved and may not be connected to other devices:
 
+**A2, A3:** Connected to Grove Connector #2 (the Grove Connector below).  This pin may be connected to other devices if you don't plan to use Grove Connector #2.  Grove Connector #1 (the one above) is connected to I2C SCL/SDA, which supports multiple devices on the I2C bus (refer to the I2C note below)
+
 **D4, D5:** Connected to WISOL module UART (serial interface). May not be connected to other devices.
 
 **D6:** Connected to the UnaShield's onboard push button.  This pin may be connected to other devices if you don't plan to use the onboard push button concurrently.
