@@ -210,7 +210,7 @@ This transmits an encoded message that looks like `920e5a00b051680194597b00`.  T
 
 To decode a structured message at the server, refer to the Node.js / JavaScript function `decodeMessage` here:
 
-https://github.com/lupyuen/AWSIOT/blob/master/nodejs/ProcessSIGFOXMessage.js
+https://github.com/UnaBiz/unacloud-gcloud/blob/master/decodeStructuredMessage/structuredMessage.js
 
 At UnaBiz we call `decodeMessage` to decode the structured messages when tracing messages via Slack:
 
