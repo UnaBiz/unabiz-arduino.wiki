@@ -214,7 +214,7 @@ Refer to https://github.com/UnaBiz/unabiz-arduino/wiki/Downlink
 
 To decode a structured message at the server, refer to the Node.js / JavaScript function `decodeMessage` here:
 
-https://github.com/UnaBiz/unacloud-gcloud/blob/master/decodeStructuredMessage/structuredMessage.js
+https://github.com/UnaBiz/sigfox-gcloud/blob/master/decodeStructuredMessage/structuredMessage.js
 
 At UnaBiz we call `decodeMessage` to decode the structured messages when tracing messages via Slack:
 
