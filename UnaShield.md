@@ -206,6 +206,10 @@ Each `addField(name, value)` method adds a data field to the message:
 
 This transmits an encoded message that looks like `920e5a00b051680194597b00`.  The 12-byte encoded message contains the field names `ctr, tmp, vlt` as well as the field values.
 
+## Getting the downlink response from Sigfox
+
+Refer to https://github.com/UnaBiz/unabiz-arduino/wiki/Downlink
+
 ## Decoding a structured message
 
 To decode a structured message at the server, refer to the Node.js / JavaScript function `decodeMessage` here:
