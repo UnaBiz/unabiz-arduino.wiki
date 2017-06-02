@@ -39,9 +39,33 @@ To activate the UnaShield and get access to Sigfox Backend:
 
    ***
 
-1. Once registered and activated, you may login to http://backend.sigfox.com to see
-the **UnaShield messages** received by Sigfox, also to configure **UnaShield settings** like the callback URL.
+1. Once registered and activated, you may login to http://backend.sigfox.com, the Sigfox Backend Portal.
+
+   <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/before-msg.png" width="500"></kbd>
+
+   ***
+
+1. When you have successfully sent a message from the UnaShield to the Sigfox basestation, the network indicator
+   at the left of the screen should turn green.  To see the **UnaShield messages** received by Sigfox, click on your device
+   ID shown in the centre of the screen.
+
+   <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/after-msg.png" width="500"></kbd>
+
+   ***
+
+1. You will see a list of messages received by the Sigfox network from your UnaShield device.  Click a message
+   to see the details.
 
    <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/sigfox-messages.png" width="500"></kbd>
 
    ***
+
+1. You may also configure the **Server Callback** that Sigfox will call to pass any received messages.  This is
+   configured under "Device Type". Click your device type and select "Callbacks".  This document explains more details
+   about configuring the callback, including downlinks: https://github.com/UnaBiz/sigfox-gcloud/blob/master/README.md
+
+   <kbd><img src="https://github.com/UnaBiz/media/blob/master/unabiz-arduino/device-type.png" width="500"></kbd>
+
+   ***
+
+   
