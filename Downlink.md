@@ -13,7 +13,7 @@ and the output looks like:
 ```
 Downlink response is 0123456789ABCDEF
 ```
-Check the sample code in https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/DemoTestUnaShieldV2S/DemoTestUnaShieldV2S.ino
+Check the sample code in https://github.com/UnaBiz/unabiz-arduino/blob/master/examples/downlink/downlink.ino
 
 If you're looking for a server that supports downlink, check out the latest sigfox-gcloud code.  The downlink response is hardcoded for now:
 
