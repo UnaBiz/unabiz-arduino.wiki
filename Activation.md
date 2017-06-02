@@ -1,6 +1,6 @@
 ## Activating the UnaShield
 
-To activate UnaShield and get access to Sigfox Backend:
+To activate the UnaShield and get access to Sigfox Backend:
 
 1. Go to https://backend.sigfox.com/activate/Unabiz and select your country
 
