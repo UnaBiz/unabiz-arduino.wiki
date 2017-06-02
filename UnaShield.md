@@ -33,7 +33,8 @@ To order the UnaShield, please contact [UnaBiz](http://www.unabiz.com):
 **Singapore**<br>
 Ms Kimberley Thong<br>
 Business Development Manager<br>
-kimberley.thong@unabiz.com
+kimberley.thong@unabiz.com<br>
+[_(Getting to UnaBiz for self-collection orders)_](https://github.com/UnaBiz/media/blob/master/unabiz-arduino/GettingToUnaBizSingapore.pdf)
 
 **Taiwan and Rest of the World**<br>
 Mr Nicolas Baele<br>
